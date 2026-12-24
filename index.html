@@ -76,14 +76,14 @@ time{color:var(--soft)}
 .frame figcaption{font:400 16px/1.5 var(--text);margin-top:18px;text-wrap:balance}
 .frame figcaption::before{content:"No. " counter(frame);display:block;font:400 14px/1.5 var(--sans);color:var(--gold);margin-bottom:3px}
 
-/* The sign-off sits inside the lens: the photo is placed so its glass, centred at 50% / 47.8%, lands on the text. */
-footer{--w:max(100vw,640px);--h:clamp(500px,58vw,900px);--y:calc(var(--h)*.47);position:relative;height:var(--h);overflow:hidden;background:#000;color:#fff;text-align:center}
-footer img{position:absolute;width:var(--w);max-width:none;left:calc(50% - var(--w)*.5);top:calc(var(--y) - var(--w)*.5398)}
-footer::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9) 72%,#000)}
-.sign{position:absolute;left:50%;top:var(--y);width:calc(var(--w)*.3);transform:translate(-50%,-50%);display:grid;justify-items:center}
-footer strong{font:400 clamp(19px,2.5vw,40px)/1.1 var(--display);letter-spacing:.17em;margin:12px -.17em 8px 0;text-transform:uppercase}
-footer p{color:var(--on-black);font-size:clamp(14px,1.3vw,18px);line-height:1.45;text-wrap:balance}
-footer nav{position:absolute;z-index:1;inset:auto var(--gutter) clamp(12px,2vw,28px);display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px}
+/* Dark sign-off in the open sky; narrow screens crop to the hut and flagpole. */
+footer{position:relative;height:max(34.45vw,470px);background:#000;color:#000;text-align:center}
+footer img{height:100%;object-fit:cover;object-position:33% 100%}
+.sign{position:absolute;inset:clamp(36px,4.4vw,96px) var(--gutter) auto;display:grid;justify-items:center}
+footer .iris{stroke:#000}
+footer strong{font:400 clamp(26px,2.7vw,44px)/1.1 var(--display);letter-spacing:.17em;margin:12px -.17em 8px 0;text-transform:uppercase}
+footer p{text-wrap:balance}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:10px}
 
 .viewer{border:0;padding:0;background:#fff;color:var(--ink);width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:auto}
 .viewer::backdrop{background:#fff}
@@ -112,9 +112,9 @@ footer nav{position:absolute;z-index:1;inset:auto var(--gutter) clamp(12px,2vw,2
 .xpan>div,.xpan .verse{grid-template-columns:minmax(0,1fr)}
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frame figcaption{font-size:14px;margin-top:12px}
-footer .iris{width:26px;height:26px}
 footer nav{gap:0 22px;font-size:16px}
 }
+@media(max-width:370px){footer nav{gap:0 16px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
@@ -279,7 +279,7 @@ footer nav{gap:0 22px;font-size:16px}
 <figure class="frame"><a class="photo" href="gallery-103.jpg"><img src="thumbs/gallery-103-960.webp" srcset="thumbs/gallery-103-600.webp 600w, thumbs/gallery-103-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A laptop on a table showing a person on a video call." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>A familiar face, just beyond the screen.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-106.jpg"><img src="thumbs/gallery-106-960.webp" srcset="thumbs/gallery-106-600.webp 600w, thumbs/gallery-106-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="An illuminated amusement ride turning above trees at night." width="2226" height="1963" loading="lazy" decoding="async"></a><figcaption>The night goes round once more.</figcaption></figure>
 </div></section></main>
-<footer><img src="footer-lens.webp" srcset="footer-lens-900.webp 900w, footer-lens.webp 1771w" sizes="max(100vw, 640px)" alt="Two hands holding a camera up to the viewer, its lens filling the frame, in black and white." width="1771" height="2000" loading="lazy" decoding="async"><div class="sign"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><strong>GlimmerScope</strong><p>Photography and words by Sai Srinivasa Manideep Jakka</p></div><nav aria-label="Footer"><a class="link" href="https://jakkashootsoniphone.wordpress.com/">GlimmerScope blog</a><a class="link" href="https://www.instagram.com/m_mimosapudica_d/">Instagram</a><a class="link" href="#top">Back to top</a></nav></footer>
+<footer><img src="footer-coast.webp" alt="Rocky coastal hill with a small dark hut, a flagpole and white houses under a wide grey sky, in black and white." width="2000" height="689" loading="lazy" decoding="async"><div class="sign"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><strong>GlimmerScope</strong><p>Photography and words by Sai Srinivasa Manideep Jakka</p><nav aria-label="Footer"><a class="link" href="https://jakkashootsoniphone.wordpress.com/">GlimmerScope blog</a><a class="link" href="https://www.instagram.com/m_mimosapudica_d/">Instagram</a><a class="link" href="#top">Back to top</a></nav></div></footer>
 <dialog class="viewer" aria-label="Gallery photo viewer"><div class="viewer-bar"><span class="index" aria-live="polite"></span><button class="close" type="button">Close</button></div><figure><img alt=""><figcaption><button class="prev" type="button" aria-label="Previous photo">←</button><span class="viewer-caption" aria-live="polite"></span><button class="next" type="button" aria-label="Next photo">→</button></figcaption></figure></dialog>
 <script>
 (() => {
