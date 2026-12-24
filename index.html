@@ -126,13 +126,13 @@ footer nav{gap:0 22px;font-size:16px}
 @media screen and (prefers-reduced-motion:no-preference){
 html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 #journal{scroll-margin-top:calc(var(--pad)*-1)}
-.melt{display:block;position:fixed;z-index:2;inset:0 0 auto;height:clamp(110px,25svh,280px);pointer-events:none}
+.melt{display:block;position:fixed;z-index:2;inset:0 0 auto;height:clamp(96px,20svh,220px);pointer-events:none}
 .melt i{position:absolute;inset:0;opacity:var(--veil,0);-webkit-backdrop-filter:var(--soft);backdrop-filter:var(--soft);-webkit-mask:var(--reach);mask:var(--reach)}
-.melt i:nth-child(1){--soft:blur(2px);--reach:linear-gradient(#000 62%,transparent)}
-.melt i:nth-child(2){--soft:blur(7px);--reach:linear-gradient(#000 46%,transparent 84%)}
-.melt i:nth-child(3){--soft:blur(20px);--reach:linear-gradient(#000 28%,transparent 68%)}
-.melt i:nth-child(4){--soft:blur(48px) saturate(1.35) brightness(1.15);--reach:linear-gradient(#000 12%,transparent 52%)}
-@media(max-width:760px){.melt{height:clamp(100px,20svh,175px)}}
+.melt i:nth-child(1){--soft:blur(1px);--reach:linear-gradient(#000 62%,transparent)}
+.melt i:nth-child(2){--soft:blur(3px);--reach:linear-gradient(#000 46%,transparent 84%)}
+.melt i:nth-child(3){--soft:blur(8px);--reach:linear-gradient(#000 28%,transparent 68%)}
+.melt i:nth-child(4){--soft:blur(20px) saturate(1.2) brightness(1.08);--reach:linear-gradient(#000 12%,transparent 52%)}
+@media(max-width:760px){.melt{height:clamp(84px,16svh,140px)}}
 @supports(animation-timeline:view()){
 .melt i{animation:arrive linear both;animation-timeline:scroll(root);animation-range:0px 180px;opacity:1}
 .coast{animation:arrive linear both;animation-timeline:view();animation-range:entry 5% entry 90%}
