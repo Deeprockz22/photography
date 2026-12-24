@@ -65,7 +65,7 @@ time{color:var(--soft)}
 .head{text-align:center;border-top:1px solid var(--line);padding-block:clamp(48px,7vw,104px) clamp(36px,5vw,72px)}
 .head h2{font-size:clamp(44px,6vw,84px)}
 .head p{margin-top:12px;color:var(--soft)}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5.5vw,88px) clamp(14px,3.4vw,56px);counter-reset:frame;padding-bottom:clamp(64px,9vw,140px)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--gap:clamp(14px,3.4vw,56px);gap:clamp(40px,5.5vw,88px) var(--gap);counter-reset:frame;padding-bottom:clamp(64px,9vw,140px)}
 .frame{counter-increment:frame;text-align:center}
 .photo{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;aspect-ratio:3/4}
 .photo img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
@@ -88,6 +88,8 @@ footer strong{font:400 clamp(26px,2.7vw,44px)/1.1 var(--display);letter-spacing:
 footer p{text-wrap:balance}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:10px}
 
+/* The gallery ends on a short row, two photos on wide screens and one on phones; centre it. */
+.frame:nth-last-child(-n+2){position:relative;left:calc((100% + var(--gap))/2)}
 /* A photo with a poem has the row to itself, photo on one side and poem on the other. */
 .pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,5vw,80px);align-items:center;text-align:left}
 .pair .photo{aspect-ratio:auto;grid-template-rows:auto}
@@ -137,6 +139,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-
 .pair{grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}
 .flip{grid-template-columns:minmax(0,1fr) minmax(0,.66fr)}
 .pair figcaption{justify-self:start}
+.frame:nth-last-child(2){left:0}
 .pano .photo img{aspect-ratio:3/4;object-fit:cover;object-position:62% 50%}
 .rhyme p{font-size:clamp(13px,3.4vw,15px);line-height:1.6}
 .has-rhyme figure{grid-template-columns:minmax(0,1fr);justify-items:center}
@@ -281,8 +284,8 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 <figure class="frame"><a class="photo" href="gallery-096.jpg"><img src="thumbs/gallery-096-960.webp" srcset="thumbs/gallery-096-600.webp 600w, thumbs/gallery-096-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="An illuminated Ferris wheel against a dark sky." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A bright turn above the night.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-097.jpg"><img src="thumbs/gallery-097-960.webp" srcset="thumbs/gallery-097-600.webp 600w, thumbs/gallery-097-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A tall narrow tower rising through fog above a tree line." width="1350" height="2400" loading="lazy" decoding="async"></a><figcaption>A quiet tower in the fog.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-098.jpg"><img src="thumbs/gallery-098-960.webp" srcset="thumbs/gallery-098-600.webp 600w, thumbs/gallery-098-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A hand holding a small dark print with lettering across it." width="2400" height="1920" loading="lazy" decoding="async"></a><figcaption>Keep the simple moments close.</figcaption></figure>
+<figure class="frame pair flip"><a class="photo" href="gallery-100.jpg"><img src="thumbs/gallery-100-960.webp" srcset="thumbs/gallery-100-600.webp 600w, thumbs/gallery-100-960.webp 960w" sizes="(max-width:760px) 45vw, (max-width:1440px) 43vw, 620px" alt="A black page filled with lines of white writing." width="1320" height="1737" loading="lazy" decoding="async"></a><figcaption><div class="rhyme"><h3>Phone note.</h3><p><span>I typed this on my phone one night,</span><span>no reason, none at all.</span><span>How much money makes you happy?</span><span>My list was pretty small.</span><span>Headphones, a camera, some to give away.</span><span>I think that’s all.</span></p></div></figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-099.jpg"><img src="thumbs/gallery-099-960.webp" srcset="thumbs/gallery-099-600.webp 600w, thumbs/gallery-099-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A glowing streetlamp above evergreen branches and scattered lights." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A little light over the winter branches.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-100.jpg"><img src="thumbs/gallery-100-960.webp" srcset="thumbs/gallery-100-600.webp 600w, thumbs/gallery-100-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A black page filled with lines of white writing." width="1320" height="1737" loading="lazy" decoding="async"></a><figcaption>A thought, held in black and white.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-101.jpg"><img src="thumbs/gallery-101-960.webp" srcset="thumbs/gallery-101-600.webp 600w, thumbs/gallery-101-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="Cars and traffic lights reflected on a wet city street at night." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Rain puts color back into the street.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-102.jpg"><img src="thumbs/gallery-102-960.webp" srcset="thumbs/gallery-102-600.webp 600w, thumbs/gallery-102-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A musician playing guitar on stage under purple lighting." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Music caught in violet light.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-103.jpg"><img src="thumbs/gallery-103-960.webp" srcset="thumbs/gallery-103-600.webp 600w, thumbs/gallery-103-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A laptop on a table showing a person on a video call." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>A familiar face, just beyond the screen.</figcaption></figure>
