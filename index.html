@@ -126,13 +126,12 @@ footer nav{gap:0 22px;font-size:16px}
 @media screen and (prefers-reduced-motion:no-preference){
 html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 #journal{scroll-margin-top:calc(var(--pad)*-1)}
-.melt{display:block;position:fixed;z-index:2;inset:0 0 auto;height:clamp(96px,20svh,220px);pointer-events:none}
+.melt{display:block;position:fixed;z-index:2;inset:0 0 auto;height:clamp(72px,14svh,150px);pointer-events:none}
 .melt i{position:absolute;inset:0;opacity:var(--veil,0);-webkit-backdrop-filter:var(--soft);backdrop-filter:var(--soft);-webkit-mask:var(--reach);mask:var(--reach)}
-.melt i:nth-child(1){--soft:blur(1px);--reach:linear-gradient(#000 62%,transparent)}
-.melt i:nth-child(2){--soft:blur(3px);--reach:linear-gradient(#000 46%,transparent 84%)}
-.melt i:nth-child(3){--soft:blur(8px);--reach:linear-gradient(#000 28%,transparent 68%)}
-.melt i:nth-child(4){--soft:blur(20px) saturate(1.2) brightness(1.08);--reach:linear-gradient(#000 12%,transparent 52%)}
-@media(max-width:760px){.melt{height:clamp(84px,16svh,140px)}}
+.melt i:nth-child(1){--soft:blur(1px);--reach:linear-gradient(#000 40%,transparent)}
+.melt i:nth-child(2){--soft:blur(3px);--reach:linear-gradient(#000 20%,transparent 75%)}
+.melt i:nth-child(3){--soft:blur(9px) saturate(1.15);--reach:linear-gradient(#000,transparent 50%)}
+@media(max-width:760px){.melt{height:clamp(64px,12svh,104px)}}
 @supports(animation-timeline:view()){
 .melt i{animation:arrive linear both;animation-timeline:scroll(root);animation-range:0px 180px;opacity:1}
 .coast{animation:arrive linear both;animation-timeline:view();animation-range:entry 5% entry 90%}
@@ -142,7 +141,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 </style></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <header class="mast wrap"><nav aria-label="Main navigation"><a href="#journal">Photo-poems</a><a href="#gallery">Gallery</a></nav><a class="brand" href="./"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><h1>GlimmerScope</h1><span>Sai Srinivasa Manideep Jakka</span></a></header>
-<div class="melt" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="melt" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="main" tabindex="-1">
 <section class="hero" aria-label="Introduction">
 <figure class="tram"><img src="gallery-010.jpg" alt="A person in a dark coat looking out of a tram window as the view blurs past, in black and white." width="1800" height="2400" fetchpriority="high" decoding="async"><figcaption><p>Between stops, everything slows.</p><div><a class="link" href="#gallery">Explore the gallery</a><a class="link" href="#journal">Read the poems</a></div></figcaption></figure>
