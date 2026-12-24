@@ -33,13 +33,14 @@ main:focus{outline:0}
 .brand span{font-size:14px;letter-spacing:.05em;color:var(--soft)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);height:clamp(540px,calc(100svh - 134px),820px)}
-.tram{position:relative;overflow:hidden;background:#000;color:#fff}
-.tram img{height:100%;object-fit:cover;object-position:50% 24%}
-.tram::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+/* Like the footer, both photos rise out of the white page and deepen to near black at the bottom. */
+.tram,.lens{position:relative;overflow:hidden;background:#000;color:#fff;-webkit-mask:var(--rise);mask:var(--rise);--rise:linear-gradient(transparent,rgba(0,0,0,.12) 8%,rgba(0,0,0,.45) 21%,rgba(0,0,0,.82) 35%,#000 48%)}
+.tram img{height:100%;object-fit:cover;object-position:50% 12%}
+.tram::after,.lens::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(0,0,0,.24) 56%,rgba(0,0,0,.6) 78%,rgba(0,0,0,.94))}
 .tram figcaption{position:absolute;z-index:1;inset:auto 0 0;padding:0 var(--gutter) clamp(20px,3vw,40px)}
 .tram p{font:400 clamp(34px,4.3vw,60px)/1.05 var(--display);max-width:12em;text-wrap:balance}
 .tram div{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
-.lens{height:100%;object-fit:cover;object-position:50% 47%}
+.lens img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 40%}
 
 .creed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,8vw,120px)}
 .creed img{max-width:400px;justify-self:end}
@@ -105,7 +106,9 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-
 .mast nav a:first-child{grid-column:1}
 .hero{grid-template-columns:minmax(0,1fr);height:auto}
 .tram{aspect-ratio:4/5;max-height:78svh;width:100%}
-.lens{height:auto}
+.lens{--rise:none}
+.lens img{position:static;height:auto}
+.lens::after{background:linear-gradient(rgba(0,0,0,.94),transparent 26%,transparent 46%,rgba(0,0,0,.94))}
 .dusk{grid-template-columns:minmax(0,1fr)}
 .dusk>div{justify-self:start}
 .creed{grid-template-columns:minmax(0,1fr)}
@@ -132,7 +135,7 @@ footer nav{gap:0 22px;font-size:16px}
 <main id="main" tabindex="-1">
 <section class="hero" aria-label="Introduction">
 <figure class="tram"><img src="gallery-010.jpg" alt="A person in a dark coat looking out of a tram window as the view blurs past, in black and white." width="1800" height="2400" fetchpriority="high" decoding="async"><figcaption><p>Between stops, everything slows.</p><div><a class="link" href="#gallery">Explore the gallery</a><a class="link" href="#journal">Read the poems</a></div></figcaption></figure>
-<img class="lens" src="lens.webp" srcset="lens-900.webp 900w, lens.webp 1771w" sizes="(max-width:760px) 100vw, 47vw" alt="Two hands holding a camera up to the viewer, its lens filling the frame, in black and white." width="1771" height="2000" decoding="async"></section>
+<div class="lens"><img src="lens.webp" srcset="lens-900.webp 900w, lens.webp 1771w" sizes="(max-width:760px) 100vw, 47vw" alt="Two hands holding a camera up to the viewer, its lens filling the frame, in black and white." width="1771" height="2000" decoding="async"></div></section>
 
 <section class="creed wrap" aria-label="About the journal"><img src="thumbs/gallery-104-960.webp" srcset="thumbs/gallery-104-600.webp 600w, thumbs/gallery-104-960.webp 960w" sizes="(max-width:760px) 260px, 400px" alt="A photographed page that reads “I am the Camera”, in black and white." width="1894" height="2400" loading="lazy" decoding="async"><div><p>Every walk begins with a way of seeing.</p><p>The photography of Sai Srinivasa Manideep Jakka. A photo journal of photographs and poems.</p></div></section>
 
