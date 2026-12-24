@@ -40,19 +40,7 @@ main:focus{outline:0}
 .tram p{font:400 clamp(34px,4.3vw,60px)/1.05 var(--display);max-width:12em;text-wrap:balance}
 .tram div{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
 .stage{position:relative;overflow:hidden;display:grid;place-items:center;background:#000}
-.watch{--w:min(31vw,58svh,460px);position:relative;width:var(--w);aspect-ratio:1}
-.strap{position:absolute;left:24.5%;width:51%;top:-100vh;bottom:-100vh;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 16%,rgba(255,255,255,.09) 38%,transparent 62%,rgba(0,0,0,.66)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 124'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='.35' y2='1'%3E%3Cstop stop-color='%23573a2a'/%3E%3Cstop offset='1' stop-color='%23341f15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%23170c07' d='M0 0h240v124H0z'/%3E%3Cg fill='url(%23a)'%3E%3Crect x='72' y='2' width='46' height='58' rx='9'/%3E%3Crect x='121' y='2' width='48' height='58' rx='9'/%3E%3Crect x='38' y='1' width='31' height='29' rx='9'/%3E%3Crect x='38' y='33' width='31' height='28' rx='9'/%3E%3Crect x='172' y='4' width='31' height='27' rx='9'/%3E%3Crect x='172' y='34' width='31' height='28' rx='9'/%3E%3Crect x='3' y='3' width='32' height='17' rx='7'/%3E%3Crect x='3' y='23' width='32' height='18' rx='7'/%3E%3Crect x='3' y='44' width='32' height='17' rx='7'/%3E%3Crect x='206' y='2' width='31' height='18' rx='7'/%3E%3Crect x='206' y='23' width='31' height='17' rx='7'/%3E%3Crect x='206' y='43' width='31' height='18' rx='7'/%3E%3Crect x='70' y='64' width='50' height='57' rx='9'/%3E%3Crect x='123' y='64' width='45' height='57' rx='9'/%3E%3Crect x='38' y='64' width='29' height='27' rx='9'/%3E%3Crect x='38' y='94' width='29' height='28' rx='9'/%3E%3Crect x='171' y='65' width='32' height='29' rx='9'/%3E%3Crect x='171' y='97' width='32' height='26' rx='9'/%3E%3Crect x='3' y='64' width='32' height='18' rx='7'/%3E%3Crect x='3' y='85' width='32' height='16' rx='7'/%3E%3Crect x='3' y='104' width='32' height='18' rx='7'/%3E%3Crect x='206' y='64' width='31' height='17' rx='7'/%3E%3Crect x='206' y='84' width='31' height='18' rx='7'/%3E%3Crect x='206' y='105' width='31' height='17' rx='7'/%3E%3C/g%3E%3C/svg%3E") 50% 0/100% auto;box-shadow:calc(var(--w)*.03) 0 calc(var(--w)*.07) rgba(0,0,0,.5)}
-.strap::before,.strap::after{content:"";position:absolute;inset:0 auto 0 4.5%;width:1.5px;background:repeating-linear-gradient(#c9ad8c 0 7px,transparent 7px 11px)}
-.strap::after{inset:0 4.5% 0 auto}
-.watch svg{position:absolute;overflow:visible}
-.case{inset:0;width:100%;height:100%}
-.bezel,.dial{position:absolute;border-radius:50%}
-.bezel{inset:0;background:radial-gradient(closest-side,transparent 91.5%,rgba(70,40,20,.5) 92.5%,transparent 94% 98%,rgba(70,40,20,.45)),conic-gradient(from 20deg,#f7e3cf,#b98560 9%,#8a5a3a 16%,#d9ad88 25%,#fbeadb 31%,#c08d68 40%,#75482c 50%,#b17d58 58%,#f3d9c1 66%,#a8744f 76%,#d7a983 86%,#fff3e6 95%,#f7e3cf);box-shadow:calc(var(--w)*.035) calc(var(--w)*.06) calc(var(--w)*.11) rgba(0,0,0,.5)}
-.dial{inset:4.6%;background:radial-gradient(closest-side,transparent 52%,rgba(3,8,18,.62) 92%,rgba(2,5,12,.9)),conic-gradient(from -38deg,#5d86b8,#24487a 9%,#142f56 19%,#20426f 27%,#122a4d 38%,#2b5286 47%,#547dae 51%,#24487a 60%,#112849 70%,#1f416e 78%,#132c50 88%,#3a6397 95%,#5d86b8);box-shadow:inset 0 calc(var(--w)*.012) calc(var(--w)*.03) rgba(0,0,0,.7)}
-.face{inset:0;width:100%;height:100%}
-.face text{font-family:var(--sans);text-anchor:middle;fill:#f3f1ec}
-#sec{transform-origin:300px 300px;animation:sweep 60s steps(480) infinite;animation-play-state:paused}
-@keyframes sweep{to{transform:rotate(360deg)}}
+.camera{width:min(34vw,58svh,570px);height:auto}
 
 .creed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,8vw,120px)}
 .creed img{max-width:400px;justify-self:end}
@@ -113,7 +101,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-
 .hero{grid-template-columns:minmax(0,1fr);height:auto}
 .tram{aspect-ratio:4/5;max-height:78svh;width:100%}
 .stage{height:clamp(400px,112vw,620px)}
-.watch{--w:min(74vw,430px)}
+.camera{width:min(82vw,440px)}
 .dusk{grid-template-columns:minmax(0,1fr)}
 .dusk>div{justify-self:start}
 .creed{grid-template-columns:minmax(0,1fr)}
@@ -122,33 +110,56 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frame figcaption{font-size:14px;margin-top:12px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}#sec{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <header class="mast wrap"><nav aria-label="Main navigation"><a href="#journal">Photo-poems</a><a href="#gallery">Gallery</a></nav><a class="brand" href="./"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><h1>GlimmerScope</h1><span>Manideep Jakka</span></a></header>
 <main id="main" tabindex="-1">
 <section class="hero" aria-label="Introduction">
 <figure class="tram"><img src="gallery-010.jpg" alt="A person in a dark coat looking out of a tram window as the view blurs past, in black and white." width="1800" height="2400" fetchpriority="high" decoding="async"><figcaption><p>Between stops, everything slows.</p><div><a class="link" href="#gallery">Explore the gallery</a><a class="link" href="#journal">Read the poems</a></div></figcaption></figure>
-<div class="stage"><div class="watch" role="img" aria-label="A dress watch with a midnight blue dial">
-<div class="strap"></div>
-<svg class="case" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="lug" x2="1"><stop stop-color="#8a5a3a"/><stop offset=".35" stop-color="#fbe6d3"/><stop offset=".7" stop-color="#c08d68"/><stop offset="1" stop-color="#6b4027"/></linearGradient><linearGradient id="crown" y2="1" x2="0"><stop stop-color="#7a4d31"/><stop offset=".3" stop-color="#fbe6d3"/><stop offset=".6" stop-color="#c08d68"/><stop offset="1" stop-color="#5f3821"/></linearGradient></defs>
-<g fill="url(#lug)"><path id="l" d="M92 112C96 62 104 10 118-22Q122-31 132-31H140Q147-31 147-22V70Z"/><use href="#l" transform="matrix(-1 0 0 1 600 0)"/><use href="#l" transform="matrix(1 0 0 -1 0 600)"/><use href="#l" transform="rotate(180 300 300)"/></g>
-<rect x="592" y="288" width="18" height="24" fill="#8a5a3a"/><rect x="604" y="272" width="30" height="56" rx="6" fill="url(#crown)"/><path d="M608 280h22M608 287h22M608 294h22M608 301h22M608 308h22M608 315h22M608 321h22" stroke="#5f3821" stroke-width="1.6" opacity=".6"/></svg>
-<div class="bezel"></div><div class="dial"></div>
-<svg class="face" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="g1" x2="1"><stop stop-color="#fbe9da"/><stop offset="1" stop-color="#a87650"/></linearGradient><clipPath id="ap"><path d="M253 418V408A47 47 0 0 1 347 408V418A20 20 0 0 0 306 418Q300 424 294 418A20 20 0 0 0 253 418Z"/></clipPath><radialGradient id="mn" cx=".4" cy=".35"><stop stop-color="#fff6e8"/><stop offset="1" stop-color="#d9ab80"/></radialGradient></defs>
-<path d="M300.0 50.0L300.0 38.0M326.1 51.4L327.0 43.4M352.0 55.5L353.6 47.6M377.3 62.2L379.7 54.6M401.7 71.6L404.9 64.3M425.0 83.5L431.0 73.1M446.9 97.7L451.6 91.3M467.3 114.2L472.6 108.3M485.8 132.7L491.7 127.4M502.3 153.1L508.7 148.4M516.5 175.0L526.9 169.0M528.4 198.3L535.7 195.1M537.8 222.7L545.4 220.3M544.5 248.0L552.4 246.4M548.6 273.9L556.6 273.0M550.0 300.0L562.0 300.0M548.6 326.1L556.6 327.0M544.5 352.0L552.4 353.6M537.8 377.3L545.4 379.7M528.4 401.7L535.7 404.9M516.5 425.0L526.9 431.0M502.3 446.9L508.7 451.6M485.8 467.3L491.7 472.6M467.3 485.8L472.6 491.7M446.9 502.3L451.6 508.7M425.0 516.5L431.0 526.9M401.7 528.4L404.9 535.7M377.3 537.8L379.7 545.4M352.0 544.5L353.6 552.4M326.1 548.6L327.0 556.6M300.0 550.0L300.0 562.0M273.9 548.6L273.0 556.6M248.0 544.5L246.4 552.4M222.7 537.8L220.3 545.4M198.3 528.4L195.1 535.7M175.0 516.5L169.0 526.9M153.1 502.3L148.4 508.7M132.7 485.8L127.4 491.7M114.2 467.3L108.3 472.6M97.7 446.9L91.3 451.6M83.5 425.0L73.1 431.0M71.6 401.7L64.3 404.9M62.2 377.3L54.6 379.7M55.5 352.0L47.6 353.6M51.4 326.1L43.4 327.0M50.0 300.0L38.0 300.0M51.4 273.9L43.4 273.0M55.5 248.0L47.6 246.4M62.2 222.7L54.6 220.3M71.6 198.3L64.3 195.1M83.5 175.0L73.1 169.0M97.7 153.1L91.3 148.4M114.2 132.7L108.3 127.4M132.7 114.2L127.4 108.3M153.1 97.7L148.4 91.3M175.0 83.5L169.0 73.1M198.3 71.6L195.1 64.3M222.7 62.2L220.3 54.6M248.0 55.5L246.4 47.6M273.9 51.4L273.0 43.4" stroke="#f3f1ec" stroke-width="1.6"/>
-<g transform="rotate(0 300 300) translate(-8 0)"><path d="M294.5 54h11v50l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v55l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(0 300 300) translate(8 0)"><path d="M294.5 54h11v50l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v55l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(30 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(60 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(90 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(120 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(150 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(180 300 300) translate(0 0)"><path d="M294.5 54h11v18l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v23l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(210 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(240 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(270 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(300 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(330 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g>
-<text x="302" y="146" font-size="17" letter-spacing="3.4" style="font-family:var(--display)">GLIMMERSCOPE</text>
-<g fill="#f7f5f1" stroke="#c99a74" stroke-width="2"><rect x="233" y="176" width="60" height="28" rx="2"/><rect x="307" y="176" width="60" height="28" rx="2"/></g>
-<text id="day" x="263" y="196" font-size="18" style="fill:#14294a">THU</text><text id="mon" x="337" y="196" font-size="18" style="fill:#14294a">DEC</text>
-<circle cx="300" cy="408" r="79" fill="#0a1a33" opacity=".55"/><circle cx="300" cy="408" r="79" fill="none" stroke="#c99a74" stroke-width="1.4"/>
-<g fill="#f3f1ec" font-size="11"><text x="300.0" y="345.6">1</text><circle cx="313.3" cy="343.4" r="1.3"/><circle cx="326.0" cy="347.3" r="1.3"/><circle cx="337.7" cy="353.8" r="1.3"/><text x="347.8" y="366.1">5</text><circle cx="356.0" cy="373.1" r="1.3"/><circle cx="361.9" cy="385.1" r="1.3"/><circle cx="365.2" cy="398.0" r="1.3"/><circle cx="365.9" cy="411.3" r="1.3"/><text x="363.9" y="428.1">10</text><circle cx="359.3" cy="437.1" r="1.3"/><circle cx="352.2" cy="448.4" r="1.3"/><circle cx="343.0" cy="458.1" r="1.3"/><circle cx="332.0" cy="465.7" r="1.3"/><text x="319.8" y="474.6">15</text><circle cx="306.7" cy="473.7" r="1.3"/><circle cx="293.3" cy="473.7" r="1.3"/><circle cx="280.2" cy="471.0" r="1.3"/><circle cx="268.0" cy="465.7" r="1.3"/><text x="257.0" y="461.7">20</text><circle cx="247.8" cy="448.4" r="1.3"/><circle cx="240.7" cy="437.1" r="1.3"/><circle cx="236.1" cy="424.5" r="1.3"/><circle cx="234.1" cy="411.3" r="1.3"/><text x="234.8" y="401.6">25</text><circle cx="238.1" cy="385.1" r="1.3"/><circle cx="244.0" cy="373.1" r="1.3"/><circle cx="252.2" cy="362.5" r="1.3"/><circle cx="262.3" cy="353.8" r="1.3"/><circle cx="274.0" cy="347.3" r="1.3"/><circle cx="286.7" cy="343.4" r="1.3"/></g>
-<g clip-path="url(#ap)"><rect x="250" y="358" width="100" height="70" fill="#1a3a6b"/><g fill="#f6dcc2"><circle cx="265" cy="384" r="1"/><circle cx="278" cy="370" r="1.3"/><circle cx="322" cy="372" r="1"/><circle cx="334" cy="388" r="1.4"/><circle cx="270" cy="430" r="1"/><circle cx="330" cy="432" r="1.2"/><circle cx="262" cy="408" r="1.2"/><circle cx="338" cy="410" r="1"/><circle cx="288" cy="446" r="1.2"/><circle cx="312" cy="448" r="1"/><circle cx="283" cy="398" r="0.9"/><circle cx="318" cy="396" r="0.9"/></g><g id="moon" fill="url(#mn)"><circle cx="300" cy="384" r="19"/><circle cx="300" cy="432" r="19"/></g></g>
-<path d="M253 418V408A47 47 0 0 1 347 408V418A20 20 0 0 0 306 418Q300 424 294 418A20 20 0 0 0 253 418Z" fill="none" stroke="#c99a74" stroke-width="1.6"/>
-<g id="date"><path d="M298.6 418L300 349L301.4 418Z" fill="#fbe9da"/></g><circle cx="300" cy="408" r="4" fill="#e8c3a2"/>
-<g style="filter:drop-shadow(3px 6px 4px rgba(0,0,0,.5))"><g id="hr" transform="rotate(305 300 300)"><path d="M300 322L289 300L300 158Z" fill="#fff0e2"/><path d="M300 322L311 300L300 158Z" fill="#b07d57"/></g><g id="mi" transform="rotate(54 300 300)"><path d="M300 326L291 300L300 66Z" fill="#fff0e2"/><path d="M300 326L309 300L300 66Z" fill="#b07d57"/></g></g>
-<g id="sec"><path d="M299.200 356L299.500 52h1L300.800 356Z" fill="#f7dcc4" stroke="#f7dcc4" stroke-width=".8"/></g><circle cx="300" cy="300" r="7" fill="#e8c3a2"/><circle cx="300" cy="300" r="2.5" fill="#7a4d31"/></svg>
-</div></div></section>
+<div class="stage"><svg class="camera" viewBox="70 84 460 590" role="img" aria-label="A black and chrome medium-format film camera with a waist-level finder, seen from the front"><defs>
+<linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#cfcfcf"/><stop offset=".5" stop-color="#7d7d7d"/><stop offset=".56" stop-color="#e9e9e9"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient>
+<linearGradient id="frame" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".18" stop-color="#bdbdbd"/><stop offset=".42" stop-color="#efefef"/><stop offset=".68" stop-color="#858585"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient>
+<linearGradient id="black" x2=".7" y2="1"><stop stop-color="#4b4b4b"/><stop offset=".3" stop-color="#222"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<linearGradient id="rim" x2="1" y2="1"><stop stop-color="#e4e4e4"/><stop offset=".35" stop-color="#5a5a5a"/><stop offset=".65" stop-color="#1b1b1b"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+<linearGradient id="barrel" x2="1" y2="1"><stop stop-color="#5a5a5a"/><stop offset=".4" stop-color="#1d1d1d"/><stop offset="1" stop-color="#060606"/></linearGradient>
+<linearGradient id="grip" x2="1" y2="1"><stop stop-color="#a5a5a5"/><stop offset=".4" stop-color="#3a3a3a"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient>
+<linearGradient id="baffle" x1="1" y1="1" x2="0" y2="0"><stop stop-color="#6e6e6e"/><stop offset=".45" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></linearGradient>
+<radialGradient id="glass" cx=".5" cy=".5"><stop offset=".25" stop-color="#000" stop-opacity=".12"/><stop offset=".72" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".96"/></radialGradient>
+<linearGradient id="shine" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="hide" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="8" result="n"/><feDiffuseLighting in="n" surfaceScale="1.5" diffuseConstant=".34" lighting-color="#8c8c8c" result="l"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="eye"><circle cx="300" cy="424" r="80"/></clipPath><mask id="floor"><rect x="70" y="592" width="460" height="82" fill="url(#fade)"/></mask>
+<path id="ring" d="M300 541.5A117.5 117.5 0 1 1 300.1 541.5"/></defs>
+<g id="cam">
+<path d="M182 118L166 232H184Z" fill="#2c2c2c"/><path d="M418 118L434 232H416Z" fill="#131313"/>
+<path d="M182 234V122Q182 112 192 112H408Q418 112 418 122V234Z" fill="url(#black)"/><path d="M182 234V122Q182 112 192 112H408Q418 112 418 122V234" fill="none" stroke="url(#frame)" stroke-width="2.5"/>
+<path d="M194 226V130Q194 124 200 124H400Q406 124 406 130V226Z" filter="url(#hide)"/><path d="M194 226V130Q194 124 200 124H400Q406 124 406 130V226Z" fill="none" stroke="#000" stroke-width="1.5"/>
+<g transform="translate(278 153) scale(1.375)" fill="none" stroke="#e6e6e6" stroke-width="1.1"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></g>
+<g><rect x="100" y="372" width="32" height="92" rx="5" fill="url(#chrome)"/><path d="M104 378h24M104 384h24M104 390h24M104 396h24M104 402h24M104 408h24M104 414h24M104 420h24M104 426h24M104 432h24M104 438h24M104 444h24M104 450h24M104 456h24" stroke="#333" stroke-width="2"/><path d="M88 398Q88 390 95 390H101V480Q101 488 94.5 488T88 480Z" fill="url(#frame)"/><circle cx="94.5" cy="478" r="4" fill="#222"/></g>
+<rect x="468" y="300" width="10" height="112" rx="2" fill="url(#chrome)"/><rect x="472" y="312" width="10" height="88" rx="1.5" fill="#2b2b2b"/>
+<path d="M132 268H121Q115 268 115 276T121 284H132Z" fill="url(#chrome)"/><path d="M468 268H479Q485 268 485 276T479 284H468Z" fill="url(#chrome)"/>
+<rect x="222" y="578" width="156" height="14" rx="2" fill="url(#chrome)"/>
+<rect x="130" y="230" width="340" height="352" rx="13" fill="url(#frame)"/><rect x="130.7" y="230.7" width="338.6" height="350.6" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".7"/>
+<rect x="140" y="246" width="320" height="326" rx="7" fill="#080808"/>
+<rect x="143" y="280" width="314" height="289" rx="4" filter="url(#hide)"/>
+<rect x="143" y="249" width="314" height="29" rx="4" fill="url(#black)"/><path d="M143 278.5H457" stroke="#000" stroke-width="1.5"/><path d="M143 280H457" stroke="#777" stroke-width=".7"/>
+<text x="302.5" y="269.5" text-anchor="middle" font-size="16" fill="#f4f4f4" letter-spacing="5" style="font-family:var(--sans);font-weight:500">GLIMMERSCOPE</text>
+<circle cx="300" cy="432" r="149" fill="#000" opacity=".62"/>
+<circle cx="300" cy="424" r="146" fill="url(#rim)"/><circle cx="300" cy="424" r="143" fill="url(#barrel)"/>
+<circle cx="300" cy="424" r="136" fill="none" stroke="#050505" stroke-width="13"/><circle cx="300" cy="424" r="136" fill="none" stroke="url(#grip)" stroke-width="12" stroke-dasharray="7.2 4.669"/>
+<circle cx="300" cy="424" r="128.5" fill="url(#rim)"/><circle cx="300" cy="424" r="127" fill="#0d0d0d"/>
+<text font-size="11.5" fill="#f2f2f2" letter-spacing="2.2" style="font-family:var(--sans)"><textPath href="#ring" startOffset="50%" text-anchor="middle">MANIDEEP JAKKA&#160;&#160;&#160;PHOTOGRAPHS &amp; POEMS</textPath></text>
+<circle cx="300" cy="424" r="108" fill="url(#rim)"/><circle cx="300" cy="424" r="106" fill="#040404"/>
+<g fill="none" stroke="url(#baffle)" stroke-width="3"><circle cx="300" cy="424" r="103.5"/><circle cx="300" cy="424" r="98.5"/><circle cx="300" cy="424" r="93.5"/><circle cx="300" cy="424" r="88.5"/></g>
+<circle cx="300" cy="424" r="83" fill="url(#rim)"/><circle cx="300" cy="424" r="81" fill="#000"/>
+<g clip-path="url(#eye)"><image href="thumbs/gallery-011-600.webp" x="180" y="334" width="240" height="180" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) contrast(1.15)" opacity=".8"/><circle cx="300" cy="424" r="81" fill="url(#glass)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".1"><circle cx="300" cy="424" r="60" stroke-width="1.5"/><circle cx="300" cy="424" r="38"/></g>
+<path d="M238 402A67 67 0 0 1 290 358L292 376A50 50 0 0 0 255 408Z" fill="url(#shine)"/><path d="M356 462A67 67 0 0 1 326 486L322 478A58 58 0 0 0 348 457Z" fill="#fff" opacity=".2"/><circle cx="329" cy="452" r="6" fill="#fff" opacity=".14"/><circle cx="318" cy="442" r="3" fill="#fff" opacity=".2"/></g>
+<g><circle cx="166" cy="546" r="15" fill="url(#frame)"/><circle cx="166" cy="546" r="11.5" fill="#1a1a1a"/><circle cx="166" cy="546" r="9.5" fill="url(#chrome)"/><circle cx="166" cy="546" r="2.6" fill="#111"/></g>
+<g><circle cx="436" cy="548" r="11" fill="url(#frame)"/><circle cx="436" cy="548" r="8" fill="url(#black)"/><path d="M430.5 548h11" stroke="#ddd" stroke-width="1.5"/></g>
+</g>
+<g mask="url(#floor)"><use href="#cam" transform="matrix(1 0 0 -1 0 1184)"/></g></svg></div></section>
 
 <section class="creed wrap" aria-label="About the journal"><img src="thumbs/gallery-104-960.webp" srcset="thumbs/gallery-104-600.webp 600w, thumbs/gallery-104-960.webp 960w" sizes="(max-width:760px) 260px, 400px" alt="A photographed page that reads “I am the Camera”, in black and white." width="1894" height="2400" loading="lazy" decoding="async"><div><p>Every walk begins with a way of seeing.</p><p>The photography of Manideep Jakka. A photo journal of photographs and poems.</p></div></section>
 
@@ -265,38 +276,6 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-
 </div></section></main>
 <footer><div class="wrap"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><strong>GlimmerScope</strong><p>Photography and words by Manideep Jakka</p><nav aria-label="Footer"><a class="link" href="https://jakkashootsoniphone.wordpress.com/">GlimmerScope blog</a><a class="link" href="https://www.instagram.com/m_mimosapudica_d/">Instagram</a><a class="link" href="#top">Back to top</a></nav></div></footer>
 <dialog class="viewer" aria-label="Gallery photo viewer"><div class="viewer-bar"><span class="index" aria-live="polite"></span><button class="close" type="button">Close</button></div><figure><img alt=""><figcaption><button class="prev" type="button" aria-label="Previous photo">←</button><span class="viewer-caption" aria-live="polite"></span><button class="next" type="button" aria-label="Next photo">→</button></figcaption></figure></dialog>
-<script>
-// The dial is a working perpetual calendar: local time, day, month, date and moon phase.
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const SYNODIC = 29.530588853;
-  const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
-  const second = $('sec');
-  function set() {
-    const now = new Date();
-    const min = now.getMinutes() + now.getSeconds() / 60;
-    const age = ((now - NEW_MOON) / 864e5 / SYNODIC) % 1; // 0 new, 0.5 full
-    $('hr').setAttribute('transform', `rotate(${(now.getHours() % 12) * 30 + min / 2} 300 300)`);
-    $('mi').setAttribute('transform', `rotate(${min * 6} 300 300)`);
-    $('date').setAttribute('transform', `rotate(${(now.getDate() - 1) * 360 / 31} 300 408)`);
-    $('moon').setAttribute('transform', `rotate(${age * 180 - 90} 300 408)`);
-    $('day').textContent = now.toLocaleDateString('en', {weekday: 'short'}).toUpperCase();
-    $('mon').textContent = now.toLocaleDateString('en', {month: 'short'}).toUpperCase();
-  }
-  function sync() {
-    const now = new Date();
-    set();
-    second.style.animation = 'none';
-    second.getBoundingClientRect();
-    second.style.animation = '';
-    second.style.animationDelay = `-${now.getSeconds() + now.getMilliseconds() / 1000}s`;
-    second.style.animationPlayState = 'running';
-  }
-  sync();
-  setInterval(set, 5000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-})();
-</script>
 <script>
 (() => {
   const viewer = document.querySelector('.viewer');
