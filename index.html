@@ -1,68 +1,205 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070707"><meta name="description" content="GlimmerScope, a photography journal by Manideep Jakka. Selected photographs and photo-poems."><title>GlimmerScope | Manideep Jakka</title><style>
-:root{color-scheme:light;--ink:#101010;--paper:#fff;--night:#070707;--quiet:#545454;--on-dark:#c8c8c8;--gutter:clamp(1.25rem,5vw,5rem);--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,sans-serif;--mono:ui-monospace,'Courier New',monospace}
-*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}img{display:block;width:100%;height:auto;}figure,p,h1,h2,h3{margin:0}a{color:inherit;text-underline-offset:.24em}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}.wrap{width:min(calc(100% - 2 * var(--gutter)),1380px);margin-inline:auto}.kicker,.small,.num,.source,.hero-caption,.index,.foot p{font:600 .73rem/1.55 var(--mono);letter-spacing:.105em;text-transform:uppercase}.skip{position:fixed;top:.5rem;left:.5rem;z-index:5;transform:translateY(-150%);padding:.7rem 1rem;background:var(--paper);color:var(--ink)}.skip:focus{transform:none}
-.cover{color:var(--paper);background:var(--night)}.mast{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:0 .75rem;flex-wrap:wrap}.brand{min-height:44px;display:inline-flex;align-items:center;font:500 1.21rem/1.1 var(--serif);text-decoration:none}.nav{display:flex;gap:clamp(.65rem,3vw,2rem)}.nav a{min-height:44px;display:grid;align-items:center;font-size:.84rem;text-decoration:none}.nav a:hover,.brand:hover{text-decoration:underline}.hero{padding:clamp(2.25rem,6vw,6rem) 0 clamp(2rem,5vw,4.75rem);display:grid;gap:2.4rem;align-items:center}.hero .small{color:var(--on-dark)}.hero h1{font:400 clamp(4.3rem,15vw,11.2rem)/.82 var(--serif);letter-spacing:-.078em;margin:.17em 0 .25em}.hero h1 em{font-weight:400}.byline{font-size:clamp(.95rem,2vw,1.15rem);color:var(--on-dark)}.hero-links{display:flex;gap:.15rem 1.3rem;align-items:center;flex-wrap:wrap;margin-top:1.15rem}.hero-links a{min-height:44px;display:inline-flex;align-items:center;gap:.48rem;font-size:.86rem}.hero-links a:hover{color:var(--on-dark)}.pill{font-weight:700}.hero-figure{width:min(100%,430px);justify-self:end}.cover-print img{width:100%;max-height:580px;object-fit:contain;object-position:right center}.hero-caption{padding:.9rem 0 0;color:var(--on-dark);letter-spacing:.075em}.edition{color:#fff;margin-right:.5em}
-.section{padding:clamp(3.5rem,7vw,7rem) 0}.section-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:clamp(.75rem,2.4vw,1.6rem);margin-bottom:clamp(1.75rem,4vw,4rem)}.num{color:var(--quiet)}.section h2{font:400 clamp(2.65rem,7vw,6.4rem)/.94 var(--serif);letter-spacing:-.065em}.section-kicker{grid-column:2;color:var(--quiet);margin-top:.65rem}.story{display:grid;gap:clamp(1.2rem,3.8vw,3.8rem)}.story h3{font:400 clamp(2.15rem,5vw,4.5rem)/.94 var(--serif);letter-spacing:-.06em;margin:.35em 0 .5em}.story .small,.story .source{color:var(--quiet)}.source a{min-height:44px;display:inline-flex;align-items:center;gap:.5rem}.source a:hover{color:var(--ink)}.verse{font:clamp(1.05rem,2.3vw,1.39rem)/1.62 var(--serif)}.verse p+p{margin-top:1em}.story-first img{max-height:620px;object-fit:contain;object-position:left center}.story .source{margin-top:.9rem}.story-wide{margin-top:clamp(3.2rem,8vw,7rem)}.story-wide .verse{display:grid;gap:.9rem 2rem}.story-wide .verse p+p{margin:0}.panorama img{width:100%;height:auto}
-.archive .wrap{width:100%;max-width:1600px}.archive .section-head{margin-inline:var(--gutter)}.gallery{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(2.5rem,5vw,4.5rem) clamp(.8rem,2vw,2rem);counter-reset:frame}.frame{counter-increment:frame;min-width:0}.photo{display:block;width:100%;position:relative;text-decoration:none}.photo:focus-visible{outline-offset:-3px}.photo::after{content:'↗';position:absolute;top:.5rem;right:.5rem;display:grid;place-content:center;width:1.8rem;height:1.8rem;background:var(--paper);color:var(--ink);opacity:0;transition:opacity .16s}.photo:focus-visible::after,.photo:hover::after{opacity:1}.frame figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;margin-top:.65rem;font:1rem/1.36 var(--serif)}.frame figcaption::before{content:counter(frame,decimal-leading-zero);font:600 .69rem/1.55 var(--mono);color:var(--quiet);letter-spacing:.06em}
-.site-foot{background:var(--night);color:var(--paper)}.foot{padding:1.7rem 0 2.3rem;display:flex;align-items:center;flex-wrap:wrap;gap:.1rem 1.2rem}.foot p{flex:1 0 100%;color:var(--on-dark);margin-bottom:.35rem}.foot a{min-height:44px;display:inline-flex;align-items:center;font-size:.86rem}.foot a:hover{color:var(--on-dark)}
-.viewer{border:0;padding:0;background:var(--night);color:var(--paper);width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:auto}.viewer::backdrop{background:var(--night)}.viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0 auto;padding:.4rem var(--gutter);max-width:1360px}.viewer button{min-width:44px;min-height:44px;background:transparent;border:0;color:var(--paper);cursor:pointer;padding:.35rem .75rem}.viewer button:hover{text-decoration:underline}.viewer .index{color:var(--on-dark)}.viewer img{height:calc(100dvh - 135px);width:100%;object-fit:contain}.viewer figcaption{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem;align-items:center;margin:.35rem auto 0;padding-inline:clamp(.4rem,4vw,2rem);max-width:840px;font:1.02rem/1.3 var(--serif);text-align:center}
-@media(min-width:700px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.6rem,5vw,6rem)}.hero h1{font-size:clamp(5.1rem,12vw,11.2rem)}.story-first{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center}.story-wide .verse{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:clamp(.75rem,2vw,2rem)}.foot p{flex:1 0 auto;margin:0}}
-@media(min-width:1040px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.frame:first-child{grid-row:span 2}.foot{gap:2rem}}
-@media(max-width:699px){.hero-figure{width:100vw;max-width:none;margin-left:calc(-1 * var(--gutter));justify-self:start}.cover-print img{max-height:none;object-fit:initial}.hero-caption,.frame figcaption{padding-inline:var(--gutter)}.story img{max-height:none;object-fit:initial}}
-@media(max-width:360px){.mast{column-gap:.5rem}.brand{font-size:1rem}.nav{gap:.6rem}.nav a{font-size:.79rem}.hero{gap:1.5rem}.hero h1{font-size:3.9rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="GlimmerScope, a photography journal by Manideep Jakka. Selected photographs and photo-poems."><title>GlimmerScope | Manideep Jakka</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23a57f4d' stroke-width='1.6'%3E%3Ccircle cx='16' cy='16' r='15'/%3E%3Cpath d='M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Caslon Display";src:url(fonts/libre-caslon-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caslon Text";src:url(fonts/libre-caslon-text.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1b1917;--soft:#625c55;--gold:#80622f;--line:#dcd7cf;--blue:#0c1c33;--blue-soft:#b9c3d2;--gutter:max(16px,4.5vw);--display:"Caslon Display",Didot,Georgia,serif;--text:"Caslon Text",Georgia,serif;--sans:Jost,Futura,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip}
+img{display:block;width:100%;height:auto}
+figure,p,h1,h2,h3{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.4em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{padding-inline:var(--gutter);max-width:1440px;margin-inline:auto}
+.link{display:inline-flex;align-items:center;min-height:44px}
+.link:hover{text-decoration-color:transparent}
+.skip{position:fixed;top:.5rem;left:.5rem;z-index:5;transform:translateY(-150%);padding:.7rem 1rem;background:#fff;color:var(--ink)}
+.skip:focus{transform:none}
+main:focus{outline:0}
+.iris{width:32px;height:32px;fill:none;stroke:#a57f4d;stroke-width:1}
+
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 20px;padding-block:18px 20px}
+.mast nav{display:contents}
+.mast nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:16px;grid-row:1}
+.mast nav a:hover{text-decoration:underline}
+.mast nav a:last-child{grid-column:3;justify-self:end}
+.brand{grid-column:2;grid-row:1;display:grid;justify-items:center;text-align:center;text-decoration:none}
+.brand h1{font-size:clamp(24px,2.5vw,32px);letter-spacing:.17em;margin:8px -.17em 3px 0;text-transform:uppercase}
+.brand span{font-size:14px;letter-spacing:.05em;color:var(--soft)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);height:clamp(540px,calc(100svh - 134px),820px)}
+.tram{position:relative;overflow:hidden;background:#111;color:#fff}
+.tram img{height:100%;object-fit:cover;object-position:50% 24%}
+.tram::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.tram figcaption{position:absolute;z-index:1;inset:auto 0 0;padding:0 var(--gutter) clamp(20px,3vw,40px)}
+.tram p{font:400 clamp(34px,4.3vw,60px)/1.05 var(--display);max-width:12em;text-wrap:balance}
+.tram div{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#f6f5f3,#dddad5 62%,#c6c2bc)}
+.watch{--w:min(31vw,58svh,460px);position:relative;width:var(--w);aspect-ratio:1}
+.strap{position:absolute;left:24.5%;width:51%;top:-100vh;bottom:-100vh;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 16%,rgba(255,255,255,.09) 38%,transparent 62%,rgba(0,0,0,.66)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 124'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='.35' y2='1'%3E%3Cstop stop-color='%23573a2a'/%3E%3Cstop offset='1' stop-color='%23341f15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%23170c07' d='M0 0h240v124H0z'/%3E%3Cg fill='url(%23a)'%3E%3Crect x='72' y='2' width='46' height='58' rx='9'/%3E%3Crect x='121' y='2' width='48' height='58' rx='9'/%3E%3Crect x='38' y='1' width='31' height='29' rx='9'/%3E%3Crect x='38' y='33' width='31' height='28' rx='9'/%3E%3Crect x='172' y='4' width='31' height='27' rx='9'/%3E%3Crect x='172' y='34' width='31' height='28' rx='9'/%3E%3Crect x='3' y='3' width='32' height='17' rx='7'/%3E%3Crect x='3' y='23' width='32' height='18' rx='7'/%3E%3Crect x='3' y='44' width='32' height='17' rx='7'/%3E%3Crect x='206' y='2' width='31' height='18' rx='7'/%3E%3Crect x='206' y='23' width='31' height='17' rx='7'/%3E%3Crect x='206' y='43' width='31' height='18' rx='7'/%3E%3Crect x='70' y='64' width='50' height='57' rx='9'/%3E%3Crect x='123' y='64' width='45' height='57' rx='9'/%3E%3Crect x='38' y='64' width='29' height='27' rx='9'/%3E%3Crect x='38' y='94' width='29' height='28' rx='9'/%3E%3Crect x='171' y='65' width='32' height='29' rx='9'/%3E%3Crect x='171' y='97' width='32' height='26' rx='9'/%3E%3Crect x='3' y='64' width='32' height='18' rx='7'/%3E%3Crect x='3' y='85' width='32' height='16' rx='7'/%3E%3Crect x='3' y='104' width='32' height='18' rx='7'/%3E%3Crect x='206' y='64' width='31' height='17' rx='7'/%3E%3Crect x='206' y='84' width='31' height='18' rx='7'/%3E%3Crect x='206' y='105' width='31' height='17' rx='7'/%3E%3C/g%3E%3C/svg%3E") 50% 0/100% auto;box-shadow:calc(var(--w)*.03) 0 calc(var(--w)*.07) rgba(40,32,24,.42)}
+.strap::before,.strap::after{content:"";position:absolute;inset:0 auto 0 4.5%;width:1.5px;background:repeating-linear-gradient(#c9ad8c 0 7px,transparent 7px 11px)}
+.strap::after{inset:0 4.5% 0 auto}
+.watch svg{position:absolute;overflow:visible}
+.case{inset:0;width:100%;height:100%}
+.bezel,.dial{position:absolute;border-radius:50%}
+.bezel{inset:0;background:radial-gradient(closest-side,transparent 91.5%,rgba(70,40,20,.5) 92.5%,transparent 94% 98%,rgba(70,40,20,.45)),conic-gradient(from 20deg,#f7e3cf,#b98560 9%,#8a5a3a 16%,#d9ad88 25%,#fbeadb 31%,#c08d68 40%,#75482c 50%,#b17d58 58%,#f3d9c1 66%,#a8744f 76%,#d7a983 86%,#fff3e6 95%,#f7e3cf);box-shadow:calc(var(--w)*.035) calc(var(--w)*.06) calc(var(--w)*.11) rgba(40,32,24,.5)}
+.dial{inset:4.6%;background:radial-gradient(closest-side,transparent 52%,rgba(3,8,18,.62) 92%,rgba(2,5,12,.9)),conic-gradient(from -38deg,#5d86b8,#24487a 9%,#142f56 19%,#20426f 27%,#122a4d 38%,#2b5286 47%,#547dae 51%,#24487a 60%,#112849 70%,#1f416e 78%,#132c50 88%,#3a6397 95%,#5d86b8);box-shadow:inset 0 calc(var(--w)*.012) calc(var(--w)*.03) rgba(0,0,0,.7)}
+.face{inset:0;width:100%;height:100%}
+.face text{font-family:var(--sans);text-anchor:middle;fill:#f3f1ec}
+#sec{transform-origin:300px 300px;animation:sweep 60s steps(480) infinite;animation-play-state:paused}
+@keyframes sweep{to{transform:rotate(360deg)}}
+
+.creed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,8vw,120px)}
+.creed img{max-width:400px;justify-self:end}
+.creed p:first-child{font:400 clamp(34px,4.9vw,68px)/1.08 var(--display);text-wrap:balance}
+.creed p+p{margin-top:20px;color:var(--soft)}
+
+.dusk{background:var(--blue);color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dusk>img{height:100%;object-fit:cover;max-height:1000px}
+.dusk>div{align-self:center;justify-self:center;padding:clamp(36px,6vw,88px) var(--gutter)}
+time{color:var(--soft)}
+.dusk time{color:var(--blue-soft)}
+.poem{font-size:clamp(38px,4.6vw,64px);margin:10px 0 28px}
+.verse{font:400 clamp(16px,1.35vw,19px)/1.85 var(--text)}
+.xpan{overflow-x:clip;padding-block:clamp(56px,8vw,120px)}
+.poem span{white-space:nowrap}
+/* the print has a white mat; bleed it so the picture meets the margins */
+.xpan>img{width:113.1%;max-width:none;margin-left:-6.56%}
+.xpan>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr);gap:20px clamp(24px,5vw,72px);margin-top:clamp(24px,4vw,56px)}
+.xpan .verse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}
+.source{margin-top:20px}
+
+.head{text-align:center;border-top:1px solid var(--line);padding-block:clamp(48px,7vw,104px) clamp(36px,5vw,72px)}
+.head h2{font-size:clamp(44px,6vw,84px)}
+.head p{margin-top:12px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5.5vw,88px) clamp(14px,3.4vw,56px);counter-reset:frame;padding-bottom:clamp(64px,9vw,140px)}
+.frame{counter-increment:frame;text-align:center}
+.photo{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;aspect-ratio:3/4}
+.photo img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.photo:hover img{opacity:.86}
+.wide{grid-column:1/-1}
+.wide .photo{aspect-ratio:auto;grid-template-rows:auto}
+.wide img{height:auto}
+.frame figcaption{font:400 16px/1.5 var(--text);margin-top:18px;text-wrap:balance}
+.frame figcaption::before{content:"No. " counter(frame);display:block;font:400 14px/1.5 var(--sans);color:var(--gold);margin-bottom:3px}
+
+footer{background:var(--blue);color:#fff;text-align:center}
+footer::before{content:"";display:block;height:44px;background:conic-gradient(from 45deg at 50% 50%,#0a1729 25%,#071120 0 50%,#1b3357 0 75%,#2c4a76 0) 50% 0/11px 11px}
+footer .wrap{padding-block:clamp(44px,6vw,80px)}
+footer strong{display:block;font:400 clamp(24px,2.5vw,32px)/1.1 var(--display);letter-spacing:.17em;margin:14px -.17em 10px 0;text-transform:uppercase}
+footer p{color:var(--blue-soft)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:20px}
+
+.viewer{border:0;padding:0;background:#fff;color:var(--ink);width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:auto}
+.viewer::backdrop{background:#fff}
+.viewer-bar{display:flex;justify-content:space-between;align-items:center;padding:8px var(--gutter)}
+.viewer button{min-width:44px;min-height:44px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 12px}
+.viewer .close{margin-right:-12px}
+.viewer button:hover{color:var(--gold)}
+.index{color:var(--gold)}
+.viewer img{height:calc(100dvh - 160px);object-fit:contain;padding-inline:16px}
+.viewer figcaption{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:14px auto 0;padding-inline:8px;max-width:760px;font:400 17px/1.4 var(--text);text-align:center}
+
+@media(max-width:1100px){.xpan>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.mast{gap:4px 12px}
+.brand{grid-column:1/-1}
+.mast nav a{grid-row:2}
+.mast nav a:first-child{grid-column:1}
+.hero{grid-template-columns:minmax(0,1fr);height:auto}
+.tram{aspect-ratio:4/5;max-height:78svh;width:100%}
+.stage{height:clamp(400px,112vw,620px)}
+.watch{--w:min(74vw,430px)}
+.dusk{grid-template-columns:minmax(0,1fr)}
+.dusk>div{justify-self:start}
+.creed{grid-template-columns:minmax(0,1fr)}
+.creed img{justify-self:start;max-width:min(260px,70%)}
+.xpan>div,.xpan .verse{grid-template-columns:minmax(0,1fr)}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frame figcaption{font-size:14px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}#sec{animation:none;display:none}}
 </style></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<div class="cover" id="top"><header class="mast wrap"><a class="brand" href="./">GlimmerScope</a><nav class="nav" aria-label="Main navigation"><a href="#journal">Photo-poems</a><a href="#gallery">Gallery</a></nav></header>
-<section class="hero wrap" aria-labelledby="page-title" id="main" tabindex="-1"><div><p class="small">The photography of Manideep Jakka</p><h1 id="page-title">Glimmer<br><em>Scope</em></h1><p class="byline">Photo journal · Photographs &amp; poems</p><div class="hero-links"><a class="pill" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a><a class="hero-text-link" href="#journal">Read the poems <span aria-hidden="true">↗</span></a></div></div>
-<figure class="hero-figure"><div class="cover-print"><img src="gallery-104.jpg" alt="A monochrome photographed page with a centered title." width="1894" height="2400" loading="eager" decoding="async"></div><figcaption class="hero-caption"><span class="edition" aria-hidden="true">01 / Cover</span> Every walk begins with a way of seeing.</figcaption></figure></section></div>
-<main aria-label="Photo journal entries"><section class="section wrap" id="journal"><header class="section-head"><span class="num" aria-hidden="true">01</span><h2>Photo-poems</h2><p class="section-kicker kicker">Two photographs, two poems</p></header>
-<article class="story story-first"><img src="spilled-pink.png" alt="Pink and orange clouds above a dusky street" width="1499" height="2000" loading="lazy" decoding="async"><div class="story-copy"><div class="small"><time datetime="2025-03-30">30 March 2025</time></div><h3>Spilled Pink.</h3><div class="verse"><p>God’s hand shook, the pink spilled wide,<br>A flood of blush across the sky did ride.<br>The heavens gasped, a hue so grand,<br>A slip divine by a careless hand.<br>Stars stood still, in wonder’s gleam,<br>A cosmic jest, a painter’s dream.</p></div><p class="source"><a href="https://jakkashootsoniphone.wordpress.com/2025/03/30/spilled-pink/">Original on GlimmerScope <span aria-hidden="true">↗</span></a></p></div></article>
-<article class="story story-wide"><div><div class="small"><time datetime="2025-03-23">23 March 2025</time></div><h3>The X-pan shot.</h3></div><div class="verse"><p>A snapshot born of restless dreams,<br>An iPhone SE, my muse, it seems.<br>YouTube whispered tales of XPan’s grace,<br>Hasselblad’s wide-eyed, smug-faced embrace.</p><p>“Why not?” I mused, with a cackle and grin,<br>“I’ll crop this wide boy down to thin!”<br>A snip, a slice, my vision unfurled,<br>A panoramic lie to fool the world.</p></div><figure class="panorama"><img src="the-x-pan-shot.png" alt="Wide black-and-white street scene with a figure in the foreground" width="2000" height="794" loading="lazy" decoding="async"></figure><div><div class="verse"><p>Bokeh crept in, a soft, sly blur,<br>Lighting tweaked with a madman’s purr.<br>Then black and white, oh, rich, oh bold,<br>A timeless vibe, worth more than gold.</p><p>This photo, my spark, my blog’s grand start,<br>Proof I’m a genius—or just faux-art.<br>From iPhone’s humble lens to fame,<br>I’ll ride this crop to a poet’s name!</p></div><p class="source"><a href="https://jakkashootsoniphone.wordpress.com/2025/03/23/the-x-pan-shot/">Original on GlimmerScope <span aria-hidden="true">↗</span></a></p></div></article></section>
-<section class="section archive" id="gallery"><div class="wrap"><header class="section-head"><span class="num" aria-hidden="true">02</span><h2>Gallery</h2><p class="section-kicker kicker">105 photographs</p></header><div class="gallery">
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap"><nav aria-label="Main navigation"><a href="#journal">Photo-poems</a><a href="#gallery">Gallery</a></nav><a class="brand" href="./"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><h1>GlimmerScope</h1><span>Manideep Jakka</span></a></header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-label="Introduction">
+<figure class="tram"><img src="gallery-010.jpg" alt="A person in a dark coat looking out of a tram window as the view blurs past, in black and white." width="1800" height="2400" fetchpriority="high" decoding="async"><figcaption><p>Between stops, everything slows.</p><div><a class="link" href="#gallery">Explore the gallery</a><a class="link" href="#journal">Read the poems</a></div></figcaption></figure>
+<div class="stage"><div class="watch" role="img" aria-label="A dress watch with a midnight blue dial">
+<div class="strap"></div>
+<svg class="case" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="lug" x2="1"><stop stop-color="#8a5a3a"/><stop offset=".35" stop-color="#fbe6d3"/><stop offset=".7" stop-color="#c08d68"/><stop offset="1" stop-color="#6b4027"/></linearGradient><linearGradient id="crown" y2="1" x2="0"><stop stop-color="#7a4d31"/><stop offset=".3" stop-color="#fbe6d3"/><stop offset=".6" stop-color="#c08d68"/><stop offset="1" stop-color="#5f3821"/></linearGradient></defs>
+<g fill="url(#lug)"><path id="l" d="M92 112C96 62 104 10 118-22Q122-31 132-31H140Q147-31 147-22V70Z"/><use href="#l" transform="matrix(-1 0 0 1 600 0)"/><use href="#l" transform="matrix(1 0 0 -1 0 600)"/><use href="#l" transform="rotate(180 300 300)"/></g>
+<rect x="592" y="288" width="18" height="24" fill="#8a5a3a"/><rect x="604" y="272" width="30" height="56" rx="6" fill="url(#crown)"/><path d="M608 280h22M608 287h22M608 294h22M608 301h22M608 308h22M608 315h22M608 321h22" stroke="#5f3821" stroke-width="1.6" opacity=".6"/></svg>
+<div class="bezel"></div><div class="dial"></div>
+<svg class="face" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="g1" x2="1"><stop stop-color="#fbe9da"/><stop offset="1" stop-color="#a87650"/></linearGradient><clipPath id="ap"><path d="M253 418V408A47 47 0 0 1 347 408V418A20 20 0 0 0 306 418Q300 424 294 418A20 20 0 0 0 253 418Z"/></clipPath><radialGradient id="mn" cx=".4" cy=".35"><stop stop-color="#fff6e8"/><stop offset="1" stop-color="#d9ab80"/></radialGradient></defs>
+<path d="M300.0 50.0L300.0 38.0M326.1 51.4L327.0 43.4M352.0 55.5L353.6 47.6M377.3 62.2L379.7 54.6M401.7 71.6L404.9 64.3M425.0 83.5L431.0 73.1M446.9 97.7L451.6 91.3M467.3 114.2L472.6 108.3M485.8 132.7L491.7 127.4M502.3 153.1L508.7 148.4M516.5 175.0L526.9 169.0M528.4 198.3L535.7 195.1M537.8 222.7L545.4 220.3M544.5 248.0L552.4 246.4M548.6 273.9L556.6 273.0M550.0 300.0L562.0 300.0M548.6 326.1L556.6 327.0M544.5 352.0L552.4 353.6M537.8 377.3L545.4 379.7M528.4 401.7L535.7 404.9M516.5 425.0L526.9 431.0M502.3 446.9L508.7 451.6M485.8 467.3L491.7 472.6M467.3 485.8L472.6 491.7M446.9 502.3L451.6 508.7M425.0 516.5L431.0 526.9M401.7 528.4L404.9 535.7M377.3 537.8L379.7 545.4M352.0 544.5L353.6 552.4M326.1 548.6L327.0 556.6M300.0 550.0L300.0 562.0M273.9 548.6L273.0 556.6M248.0 544.5L246.4 552.4M222.7 537.8L220.3 545.4M198.3 528.4L195.1 535.7M175.0 516.5L169.0 526.9M153.1 502.3L148.4 508.7M132.7 485.8L127.4 491.7M114.2 467.3L108.3 472.6M97.7 446.9L91.3 451.6M83.5 425.0L73.1 431.0M71.6 401.7L64.3 404.9M62.2 377.3L54.6 379.7M55.5 352.0L47.6 353.6M51.4 326.1L43.4 327.0M50.0 300.0L38.0 300.0M51.4 273.9L43.4 273.0M55.5 248.0L47.6 246.4M62.2 222.7L54.6 220.3M71.6 198.3L64.3 195.1M83.5 175.0L73.1 169.0M97.7 153.1L91.3 148.4M114.2 132.7L108.3 127.4M132.7 114.2L127.4 108.3M153.1 97.7L148.4 91.3M175.0 83.5L169.0 73.1M198.3 71.6L195.1 64.3M222.7 62.2L220.3 54.6M248.0 55.5L246.4 47.6M273.9 51.4L273.0 43.4" stroke="#f3f1ec" stroke-width="1.6"/>
+<g transform="rotate(0 300 300) translate(-8 0)"><path d="M294.5 54h11v50l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v55l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(0 300 300) translate(8 0)"><path d="M294.5 54h11v50l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v55l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(30 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(60 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(90 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(120 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(150 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(180 300 300) translate(0 0)"><path d="M294.5 54h11v18l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v23l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(210 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(240 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(270 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(300 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g><g transform="rotate(330 300 300) translate(0 0)"><path d="M294.5 54h11v46l-5.5 5l-5.500 -5z" fill="url(#g1)"/><path d="M294.5 54h5.5v51l-5.5 -5z" fill="#fff" opacity=".55"/></g>
+<text x="302" y="146" font-size="17" letter-spacing="3.4" style="font-family:var(--display)">GLIMMERSCOPE</text>
+<g fill="#f7f5f1" stroke="#c99a74" stroke-width="2"><rect x="233" y="176" width="60" height="28" rx="2"/><rect x="307" y="176" width="60" height="28" rx="2"/></g>
+<text id="day" x="263" y="196" font-size="18" style="fill:#14294a">THU</text><text id="mon" x="337" y="196" font-size="18" style="fill:#14294a">DEC</text>
+<circle cx="300" cy="408" r="79" fill="#0a1a33" opacity=".55"/><circle cx="300" cy="408" r="79" fill="none" stroke="#c99a74" stroke-width="1.4"/>
+<g fill="#f3f1ec" font-size="11"><text x="300.0" y="345.6">1</text><circle cx="313.3" cy="343.4" r="1.3"/><circle cx="326.0" cy="347.3" r="1.3"/><circle cx="337.7" cy="353.8" r="1.3"/><text x="347.8" y="366.1">5</text><circle cx="356.0" cy="373.1" r="1.3"/><circle cx="361.9" cy="385.1" r="1.3"/><circle cx="365.2" cy="398.0" r="1.3"/><circle cx="365.9" cy="411.3" r="1.3"/><text x="363.9" y="428.1">10</text><circle cx="359.3" cy="437.1" r="1.3"/><circle cx="352.2" cy="448.4" r="1.3"/><circle cx="343.0" cy="458.1" r="1.3"/><circle cx="332.0" cy="465.7" r="1.3"/><text x="319.8" y="474.6">15</text><circle cx="306.7" cy="473.7" r="1.3"/><circle cx="293.3" cy="473.7" r="1.3"/><circle cx="280.2" cy="471.0" r="1.3"/><circle cx="268.0" cy="465.7" r="1.3"/><text x="257.0" y="461.7">20</text><circle cx="247.8" cy="448.4" r="1.3"/><circle cx="240.7" cy="437.1" r="1.3"/><circle cx="236.1" cy="424.5" r="1.3"/><circle cx="234.1" cy="411.3" r="1.3"/><text x="234.8" y="401.6">25</text><circle cx="238.1" cy="385.1" r="1.3"/><circle cx="244.0" cy="373.1" r="1.3"/><circle cx="252.2" cy="362.5" r="1.3"/><circle cx="262.3" cy="353.8" r="1.3"/><circle cx="274.0" cy="347.3" r="1.3"/><circle cx="286.7" cy="343.4" r="1.3"/></g>
+<g clip-path="url(#ap)"><rect x="250" y="358" width="100" height="70" fill="#1a3a6b"/><g fill="#f6dcc2"><circle cx="265" cy="384" r="1"/><circle cx="278" cy="370" r="1.3"/><circle cx="322" cy="372" r="1"/><circle cx="334" cy="388" r="1.4"/><circle cx="270" cy="430" r="1"/><circle cx="330" cy="432" r="1.2"/><circle cx="262" cy="408" r="1.2"/><circle cx="338" cy="410" r="1"/><circle cx="288" cy="446" r="1.2"/><circle cx="312" cy="448" r="1"/><circle cx="283" cy="398" r="0.9"/><circle cx="318" cy="396" r="0.9"/></g><g id="moon" fill="url(#mn)"><circle cx="300" cy="384" r="19"/><circle cx="300" cy="432" r="19"/></g></g>
+<path d="M253 418V408A47 47 0 0 1 347 408V418A20 20 0 0 0 306 418Q300 424 294 418A20 20 0 0 0 253 418Z" fill="none" stroke="#c99a74" stroke-width="1.6"/>
+<g id="date"><path d="M298.6 418L300 349L301.4 418Z" fill="#fbe9da"/></g><circle cx="300" cy="408" r="4" fill="#e8c3a2"/>
+<g style="filter:drop-shadow(3px 6px 4px rgba(0,0,0,.5))"><g id="hr" transform="rotate(305 300 300)"><path d="M300 322L289 300L300 158Z" fill="#fff0e2"/><path d="M300 322L311 300L300 158Z" fill="#b07d57"/></g><g id="mi" transform="rotate(54 300 300)"><path d="M300 326L291 300L300 66Z" fill="#fff0e2"/><path d="M300 326L309 300L300 66Z" fill="#b07d57"/></g></g>
+<g id="sec"><path d="M299.200 356L299.500 52h1L300.800 356Z" fill="#f7dcc4" stroke="#f7dcc4" stroke-width=".8"/></g><circle cx="300" cy="300" r="7" fill="#e8c3a2"/><circle cx="300" cy="300" r="2.5" fill="#7a4d31"/></svg>
+</div></div></section>
+
+<section class="creed wrap" aria-label="About the journal"><img src="gallery-104.jpg" alt="A photographed page that reads “I am the Camera”, in black and white." width="1894" height="2400" loading="lazy" decoding="async"><div><p>Every walk begins with a way of seeing.</p><p>The photography of Manideep Jakka. A photo journal of photographs and poems.</p></div></section>
+
+<section id="journal" aria-label="Photo-poems">
+<article class="dusk"><img src="spilled-pink.png" alt="Pink and orange clouds above a dusky street" width="1499" height="2000" loading="lazy" decoding="async"><div><time datetime="2025-03-30">30 March 2025</time><h2 class="poem">Spilled Pink.</h2><div class="verse"><p>God’s hand shook, the pink spilled wide,<br>A flood of blush across the sky did ride.<br>The heavens gasped, a hue so grand,<br>A slip divine by a careless hand.<br>Stars stood still, in wonder’s gleam,<br>A cosmic jest, a painter’s dream.</p></div><p class="source"><a class="link" href="https://jakkashootsoniphone.wordpress.com/2025/03/30/spilled-pink/">Original on GlimmerScope</a></p></div></article>
+<article class="xpan wrap"><img src="the-x-pan-shot.png" alt="Wide black-and-white street scene with a figure in the foreground" width="2000" height="794" loading="lazy" decoding="async"><div><header><time datetime="2025-03-23">23 March 2025</time><h2 class="poem">The <span>X-pan</span> shot.</h2></header><div><div class="verse"><p>A snapshot born of restless dreams,<br>An iPhone SE, my muse, it seems.<br>YouTube whispered tales of XPan’s grace,<br>Hasselblad’s wide-eyed, smug-faced embrace.</p><p>“Why not?” I mused, with a cackle and grin,<br>“I’ll crop this wide boy down to thin!”<br>A snip, a slice, my vision unfurled,<br>A panoramic lie to fool the world.</p><p>Bokeh crept in, a soft, sly blur,<br>Lighting tweaked with a madman’s purr.<br>Then black and white, oh, rich, oh bold,<br>A timeless vibe, worth more than gold.</p><p>This photo, my spark, my blog’s grand start,<br>Proof I’m a genius—or just faux-art.<br>From iPhone’s humble lens to fame,<br>I’ll ride this crop to a poet’s name!</p></div><p class="source"><a class="link" href="https://jakkashootsoniphone.wordpress.com/2025/03/23/the-x-pan-shot/">Original on GlimmerScope</a></p></div></div></article></section>
+
+<section id="gallery" class="wrap" aria-labelledby="gallery-title"><header class="head"><h2 id="gallery-title">Gallery</h2><p>105 photographs</p></header><div class="gallery">
 <figure class="frame"><a class="photo" href="gallery-105.jpg"><img src="gallery-105.jpg" alt="A person walking along a paved path lined with bare trees." width="1208" height="2033" loading="lazy" decoding="async"></a><figcaption>A quiet walk beneath the bare branches.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-001.jpg"><img src="gallery-001.jpg" alt="A hand holding a phone with a stylized PAYDAY illustration." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A payday little joy, well earned.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-002.jpg"><img src="gallery-002.jpg" alt="A person holding a phone in blue backlight." width="2106" height="2400" loading="lazy" decoding="async"></a><figcaption>Found a little light in the dark.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-003.jpg"><img src="gallery-003.jpg" alt="Two people at a holiday market beneath a sign for gingerbread molds." width="1700" height="2400" loading="lazy" decoding="async"></a><figcaption>Cold outside, gingerbread stories inside.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-004.jpg"><img src="gallery-004.jpg" alt="A person resting at a cafe table in a black-and-white scene." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A quiet table, a whole story in one pause.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-005.jpg"><img src="gallery-005.jpg" alt="A passenger and city buildings seen through a train window." width="1509" height="2400" loading="lazy" decoding="async"></a><figcaption>The city, seen from a moving room.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-007.jpg?upright=1"><img src="gallery-007.jpg?upright=1" alt="A car on a narrow road with a blurred backdrop." width="2400" height="1115" loading="lazy" decoding="async"></a><figcaption>Tiny traveler on a green road.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-006.jpg"><img src="gallery-006.jpg" alt="An open book, a chessboard, and a resting hand." width="1719" height="2400" loading="lazy" decoding="async"></a><figcaption>One page, one game, nowhere to hurry.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-007.jpg?upright=1"><img src="gallery-007.jpg?upright=1" alt="A car on a narrow road with a blurred backdrop." width="2400" height="1115" loading="lazy" decoding="async"></a><figcaption>Tiny traveler on a green road.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-008.jpg"><img src="gallery-008.jpg" alt="A poster-covered kiosk on a sunny city sidewalk." width="1720" height="2400" loading="lazy" decoding="async"></a><figcaption>Every wall keeps a little conversation.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-009.jpg"><img src="gallery-009.jpg" alt="Traffic and harbor cranes in the warm light of sunset." width="1436" height="2400" loading="lazy" decoding="async"></a><figcaption>The day ends in the rearview.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-010.jpg"><img src="gallery-010.jpg" alt="A passenger seated by a train window in a black-and-white photograph." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Between stops, everything slows.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-011.jpg"><img src="gallery-011.jpg" alt="A rocky coastal island beneath a pale sky." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>The edge of the world, quietly.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-012.jpg"><img src="gallery-012.jpg" alt="A row of houses reflected in calm water." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Still water, small homes, one slow afternoon.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-019.jpg?upright=1"><img src="gallery-019.jpg?upright=1" alt="Blue stage lights over a crowd at a music venue." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>Lost in the blue for a while.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-013.jpg"><img src="gallery-013.jpg" alt="A staircase climbing a rocky hillside." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Just keep going, one step at a time.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-014.jpg"><img src="gallery-014.jpg" alt="A bowl of pasta with vegetables." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A little comfort, plated warm.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-015.jpg"><img src="gallery-015.jpg" alt="The rear of a car with a glowing red taillight at night." width="2400" height="1984" loading="lazy" decoding="async"></a><figcaption>One red line cutting through the rain.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-016.jpg"><img src="gallery-016.jpg" alt="A hand raised toward a bright window in a black-and-white photograph." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Reaching for the day’s last light.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-017.jpg"><img src="gallery-017.jpg" alt="A black phone resting on fabric in a shaft of light." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Even the old phone catches a little light.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-018.jpg"><img src="gallery-018.jpg" alt="A dim room lit in red and blue." width="2400" height="1600" loading="lazy" decoding="async"></a><figcaption>The night finds its own colors.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-019.jpg?upright=1"><img src="gallery-019.jpg?upright=1" alt="Blue stage lights over a crowd at a music venue." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>Lost in the blue for a while.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-023.jpg?upright=1"><img src="gallery-023.jpg?upright=1" alt="Night traffic seen through a window." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>The city passing in small sparks.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-020.jpg"><img src="gallery-020.jpg" alt="A glass glowing red beneath bar lights." width="2400" height="1840" loading="lazy" decoding="async"></a><figcaption>A toast to another night.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-021.jpg"><img src="gallery-021.jpg" alt="People dancing under blue and green club lights." width="2400" height="1840" loading="lazy" decoding="async"></a><figcaption>Good music, blurred edges, no rush.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-022.jpg"><img src="gallery-022.jpg" alt="A singer on stage with a drink in the foreground." width="2400" height="1861" loading="lazy" decoding="async"></a><figcaption>One voice, one glass, the whole room.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-023.jpg?upright=1"><img src="gallery-023.jpg?upright=1" alt="Night traffic seen through a window." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>The city passing in small sparks.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-024.jpg?upright=1"><img src="gallery-024.jpg?upright=1" alt="Cars and reflected lights at night." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>Night writes in red and blue.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-025.jpg?upright=1"><img src="gallery-025.jpg?upright=1" alt="Small city lights reflected across a dark night scene." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>A few lights, held by the dark.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-026.jpg"><img src="gallery-026.jpg" alt="A close view of a Ferris wheel in black and white." width="1806" height="2400" loading="lazy" decoding="async"></a><figcaption>A circle drawn in steel and light.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-027.jpg"><img src="gallery-027.jpg" alt="A Ferris wheel beneath a broad gray sky." width="1806" height="2400" loading="lazy" decoding="async"></a><figcaption>A wheel turning under a patient sky.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-028.jpg"><img src="gallery-028.jpg" alt="A phone beside a laptop on a bed." width="2400" height="2336" loading="lazy" decoding="async"></a><figcaption>The whole day, finally off duty.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-024.jpg?upright=1"><img src="gallery-024.jpg?upright=1" alt="Cars and reflected lights at night." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>Night writes in red and blue.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-029.jpg"><img src="gallery-029.jpg" alt="Sunlight breaking through haze over apartment buildings." width="2400" height="2400" loading="lazy" decoding="async"></a><figcaption>Morning arrives without a sound.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-030.jpg"><img src="gallery-030.jpg" alt="A dark car beneath golden autumn trees." width="2400" height="2400" loading="lazy" decoding="async"></a><figcaption>A little gold caught in traffic.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-031.jpg"><img src="gallery-031.jpg" alt="Raindrops on glass with a glowing orange sunset beyond." width="1795" height="2400" loading="lazy" decoding="async"></a><figcaption>Rain turns the evening into gold.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-032.jpg"><img src="gallery-032.jpg" alt="A path winding through bright autumn trees." width="1806" height="2400" loading="lazy" decoding="async"></a><figcaption>A path through the last of the gold.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-033.jpg"><img src="gallery-033.jpg" alt="Sunlit green and yellow leaves in a framed photograph." width="2400" height="2400" loading="lazy" decoding="async"></a><figcaption>The afternoon found the leaves.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-034.jpg"><img src="gallery-034.jpg" alt="Golden leaves on branches against a blue sky." width="1807" height="2400" loading="lazy" decoding="async"></a><figcaption>Let the last leaves keep the light.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-025.jpg?upright=1"><img src="gallery-025.jpg?upright=1" alt="Small city lights reflected across a dark night scene." width="2400" height="1021" loading="lazy" decoding="async"></a><figcaption>A few lights, held by the dark.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-035.jpg"><img src="gallery-035.jpg" alt="A crescent moon above a line of dark trees." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A small moon, keeping watch.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-036.jpg"><img src="gallery-036.jpg" alt="A minimalist printed sentence on a pale background." width="1290" height="1824" loading="lazy" decoding="async"></a><figcaption>Some lines say enough.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-037.jpg"><img src="gallery-037.jpg" alt="A red-brown leaf resting in green grass." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>Autumn left its signature in the grass.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-038.jpg?upright=1"><img src="gallery-038.jpg?upright=1" alt="A row of cars in a black-and-white street scene." width="2400" height="986" loading="lazy" decoding="async"></a><figcaption>Chrome, rhythm, repeat.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-039.jpg"><img src="gallery-039.jpg" alt="A close crop of a person wearing a necklace." width="2400" height="1349" loading="lazy" decoding="async"></a><figcaption>Some stories stay outside the frame.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-040.jpg"><img src="gallery-040.jpg" alt="A night city seen from across a roadway with a red light trail." width="1993" height="2400" loading="lazy" decoding="async"></a><figcaption>The city kept one red line for itself.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-041.jpg"><img src="gallery-041.jpg" alt="A car driving along a dark road at night." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Follow the lights till the road goes quiet.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-038.jpg?upright=1"><img src="gallery-038.jpg?upright=1" alt="A row of cars in a black-and-white street scene." width="2400" height="986" loading="lazy" decoding="async"></a><figcaption>Chrome, rhythm, repeat.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-042.jpg"><img src="gallery-042.jpg" alt="A cup of coffee with leaf-shaped latte art." width="2400" height="2400" loading="lazy" decoding="async"></a><figcaption>A small pause with a good cup.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-043.jpg"><img src="gallery-043.jpg" alt="A man in a bandana seen in profile." width="2400" height="2400" loading="lazy" decoding="async"></a><figcaption>A still moment, caught in black and white.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-044.jpg"><img src="gallery-044.jpg" alt="Bright sunlight glittering on rippling water." width="1402" height="2400" loading="lazy" decoding="async"></a><figcaption>A whole sky folded into the water.</figcaption></figure>
@@ -87,21 +224,21 @@
 <figure class="frame"><a class="photo" href="gallery-063.jpg"><img src="gallery-063.jpg" alt="Tall grasses beside sunlit water." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>The water holding the late light.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-064.jpg"><img src="gallery-064.jpg" alt="Reeds beside a glittering shoreline in the evening." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Gold scattered across the water.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-065.jpg"><img src="gallery-065.jpg" alt="Sunlight reflecting across dark rippling water." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>The last light, moving with the waves.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-072.jpg"><img src="gallery-072.jpg" alt="Sunlight sparkling on rippling water beneath a tree branch." width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>The water carries a thousand small lights.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-066.jpg"><img src="gallery-066.jpg" alt="A bright cloud against a black-and-white sky." width="2400" height="2400" loading="lazy" decoding="async"></a><figcaption>A cloud like a thought you can’t hold.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-067.jpg"><img src="gallery-067.jpg" alt="A cluster of white daisies with orange centers." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Many small suns in one frame.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-068.jpg"><img src="gallery-068.jpg" alt="The inside of a boat with a view of water and shore." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>A seat by the water, even on the move.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-069.jpg"><img src="gallery-069.jpg" alt="A person crouching beside a country road." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>A pause before the next stretch.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-070.jpg"><img src="gallery-070.jpg" alt="A person sitting at the end of a dock on a lake." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>A little time, on the edge of the water.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-071.jpg"><img src="gallery-071.jpg" alt="A plane trail crossing a blue sky between clouds." width="2016" height="1512" loading="lazy" decoding="async"></a><figcaption>One thin line across a generous sky.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-072.jpg"><img src="gallery-072.jpg" alt="Sunlight sparkling on rippling water beneath a tree branch." width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>The water carries a thousand small lights.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-075.jpg"><img src="gallery-075.jpg" alt="A person standing by a lake at dusk, seen in silhouette." width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>Still here, while the sky turns pink.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-073.jpg"><img src="gallery-073.jpg" alt="Sunbeams shining between tall trees in a forest." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Morning finds its way through the woods.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-074.jpg"><img src="gallery-074.jpg" alt="A person sitting beside a blue lake under a clear sky." width="1493" height="2400" loading="lazy" decoding="async"></a><figcaption>A little shore, a long pause.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-075.jpg"><img src="gallery-075.jpg" alt="A person standing by a lake at dusk, seen in silhouette." width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>Still here, while the sky turns pink.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-076.jpg"><img src="gallery-076.jpg" alt="A person on a snowy shoreline beside a pale winter lake." width="2400" height="2061" loading="lazy" decoding="async"></a><figcaption>Winter leaves the lake almost still.</figcaption></figure>
-<figure class="frame"><a class="photo" href="gallery-077.jpg"><img src="gallery-077.jpg" alt="Orange sunset over a city street with overhead wires and a silhouetted tree." width="2400" height="1016" loading="lazy" decoding="async"></a><figcaption>One last sun between the wires.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-078.jpg"><img src="gallery-078.jpg" alt="Curving tram tracks and overhead wires between city buildings at sunset." width="1697" height="2400" loading="lazy" decoding="async"></a><figcaption>The city draws its lines at dusk.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-079.jpg"><img src="gallery-079.jpg" alt="A visitor standing among photographs in a gallery." width="1697" height="2400" loading="lazy" decoding="async"></a><figcaption>A room full of frames, and one visitor.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-080.jpg"><img src="gallery-080.jpg" alt="Historic city buildings and overhead wires lit by the evening sky." width="2400" height="1818" loading="lazy" decoding="async"></a><figcaption>Warm windows over the evening street.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-077.jpg"><img src="gallery-077.jpg" alt="Orange sunset over a city street with overhead wires and a silhouetted tree." width="2400" height="1016" loading="lazy" decoding="async"></a><figcaption>One last sun between the wires.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-081.jpg"><img src="gallery-081.jpg" alt="People outside a brightly lit convenience store at night." width="2400" height="1315" loading="lazy" decoding="async"></a><figcaption>A late stop with the lights still on.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-082.jpg"><img src="gallery-082.jpg" alt="A hazy blue sign glowing through green and purple fog." width="2400" height="1305" loading="lazy" decoding="async"></a><figcaption>Fog swallowing the blue glow.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-083.jpg"><img src="gallery-083.jpg" alt="Yellow streetlights and buildings softened by fog at dusk." width="2400" height="1308" loading="lazy" decoding="async"></a><figcaption>Gold lights gather in the mist.</figcaption></figure>
@@ -126,9 +263,41 @@
 <figure class="frame"><a class="photo" href="gallery-102.jpg"><img src="gallery-102.jpg" alt="A musician playing guitar on stage under purple lighting." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>Music caught in violet light.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-103.jpg"><img src="gallery-103.jpg" alt="A laptop on a table showing a person on a video call." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>A familiar face, just beyond the screen.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-106.jpg"><img src="gallery-106.jpg" alt="An illuminated amusement ride turning above trees at night." width="2226" height="1963" loading="lazy" decoding="async"></a><figcaption>The night goes round once more.</figcaption></figure>
-</div></div></section></main>
-<footer class="site-foot"><div class="foot wrap"><p>Photography and words by Manideep Jakka</p><a href="https://jakkashootsoniphone.wordpress.com/">GlimmerScope ↗</a><a href="https://www.instagram.com/m_mimosapudica_d/">Instagram ↗</a><a href="#top">Back to top ↑</a></div></footer>
-<dialog class="viewer" aria-label="Gallery photo viewer"><div class="viewer-bar"><span class="index" aria-live="polite"></span><button class="close" type="button">Close <span aria-hidden="true">×</span></button></div><figure><img alt=""><figcaption><button class="prev" type="button" aria-label="Previous photo">←</button><span class="viewer-caption" aria-live="polite"></span><button class="next" type="button" aria-label="Next photo">→</button></figcaption></figure></dialog>
+</div></section></main>
+<footer><div class="wrap"><svg class="iris" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M22.00 16.00L13.46 30.78M19.00 21.20L1.93 21.20M13.00 21.20L4.46 6.41M10.00 16.00L18.54 1.22M13.00 10.80L30.07 10.80M19.00 10.80L27.54 25.59"/></svg><strong>GlimmerScope</strong><p>Photography and words by Manideep Jakka</p><nav aria-label="Footer"><a class="link" href="https://jakkashootsoniphone.wordpress.com/">GlimmerScope blog</a><a class="link" href="https://www.instagram.com/m_mimosapudica_d/">Instagram</a><a class="link" href="#top">Back to top</a></nav></div></footer>
+<dialog class="viewer" aria-label="Gallery photo viewer"><div class="viewer-bar"><span class="index" aria-live="polite"></span><button class="close" type="button">Close</button></div><figure><img alt=""><figcaption><button class="prev" type="button" aria-label="Previous photo">←</button><span class="viewer-caption" aria-live="polite"></span><button class="next" type="button" aria-label="Next photo">→</button></figcaption></figure></dialog>
+<script>
+// The dial is a working perpetual calendar: local time, day, month, date and moon phase.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const SYNODIC = 29.530588853;
+  const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+  const second = $('sec');
+  function set() {
+    const now = new Date();
+    const min = now.getMinutes() + now.getSeconds() / 60;
+    const age = ((now - NEW_MOON) / 864e5 / SYNODIC) % 1; // 0 new, 0.5 full
+    $('hr').setAttribute('transform', `rotate(${(now.getHours() % 12) * 30 + min / 2} 300 300)`);
+    $('mi').setAttribute('transform', `rotate(${min * 6} 300 300)`);
+    $('date').setAttribute('transform', `rotate(${(now.getDate() - 1) * 360 / 31} 300 408)`);
+    $('moon').setAttribute('transform', `rotate(${age * 180 - 90} 300 408)`);
+    $('day').textContent = now.toLocaleDateString('en', {weekday: 'short'}).toUpperCase();
+    $('mon').textContent = now.toLocaleDateString('en', {month: 'short'}).toUpperCase();
+  }
+  function sync() {
+    const now = new Date();
+    set();
+    second.style.animation = 'none';
+    second.getBoundingClientRect();
+    second.style.animation = '';
+    second.style.animationDelay = `-${now.getSeconds() + now.getMilliseconds() / 1000}s`;
+    second.style.animationPlayState = 'running';
+  }
+  sync();
+  setInterval(set, 5000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+})();
+</script>
 <script>
 (() => {
   const viewer = document.querySelector('.viewer');
@@ -147,7 +316,7 @@
     photo.alt = link.querySelector('img').alt;
     photo.src = link.href;
     caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
-    index.textContent = `${String(position + 1).padStart(2, '0')} / ${links.length}`;
+    index.textContent = `No. ${position + 1} of ${links.length}`;
   }
   gallery.addEventListener('click', (event) => {
     const link = event.target.closest('.photo');
