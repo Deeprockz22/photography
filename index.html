@@ -75,6 +75,7 @@ time{color:var(--soft)}
 .wide .photo{aspect-ratio:auto;grid-template-rows:auto}
 .wide img{height:auto}
 .frame figcaption{font:400 16px/1.5 var(--text);margin-top:18px;text-wrap:balance}
+figcaption small{display:block;font:400 14px/1.5 var(--sans);margin-top:4px}
 .frame figcaption::before{content:"No. " counter(frame);display:block;font:400 14px/1.5 var(--sans);color:var(--gold);margin-bottom:3px}
 
 /* Dark sign-off in the open sky; narrow screens crop to the hut and flagpole.
@@ -259,7 +260,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 <figure class="frame"><a class="photo" href="gallery-070.jpg"><img src="thumbs/gallery-070-960.webp" srcset="thumbs/gallery-070-600.webp 600w, thumbs/gallery-070-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A person sitting at the end of a dock on a lake." width="2400" height="1800" loading="lazy" decoding="async"></a><figcaption>I told the lake everything.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-071.jpg"><img src="thumbs/gallery-071-960.webp" srcset="thumbs/gallery-071-600.webp 600w, thumbs/gallery-071-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A plane trail crossing a blue sky between clouds." width="2016" height="1512" loading="lazy" decoding="async"></a><figcaption>One thin line, all the way home.</figcaption></figure>
 <figure class="frame pair flip"><a class="photo" href="gallery-065.jpg"><img src="thumbs/gallery-065-960.webp" srcset="thumbs/gallery-065-600.webp 600w, thumbs/gallery-065-960.webp 960w" sizes="(max-width:760px) 45vw, (max-width:1440px) 43vw, 620px" alt="Sunlight reflecting across dark rippling water." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption><div class="rhyme"><h3>Thirty-two.</h3><p><span>The water looked so dark today,</span><span>a little scary, to be true.</span><span>Then the sun spilled glitter on it</span><span>like little kids always do.</span><span>I tried to count the sparkles.</span><span>I stopped at thirty-two.</span></p></div></figcaption></figure>
-<figure class="frame wide"><a class="photo" href="gallery-075.jpg"><img src="thumbs/gallery-075-1800.webp" srcset="thumbs/gallery-075-1100.webp 1100w, thumbs/gallery-075-1800.webp 1800w" sizes="(max-width:1440px) 91vw, 1310px" alt="A person standing by a lake at dusk, seen in silhouette." width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>Stood there until the pink ran out.</figcaption></figure>
+<figure class="frame wide"><a class="photo" href="gallery-075.jpg"><img src="thumbs/gallery-075-1800.webp" srcset="thumbs/gallery-075-1100.webp 1100w, thumbs/gallery-075-1800.webp 1800w" sizes="(max-width:1440px) 91vw, 1310px" alt="A person standing by a lake at dusk, seen in silhouette." width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>“What does it mean if it all means nothing?”<small>Lord Huron, “What Do It Mean”</small></figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-073.jpg"><img src="thumbs/gallery-073-960.webp" srcset="thumbs/gallery-073-600.webp 600w, thumbs/gallery-073-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="Sunbeams shining between tall trees in a forest." width="1800" height="2400" loading="lazy" decoding="async"></a><figcaption>The woods let me in this time.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-074.jpg"><img src="thumbs/gallery-074-960.webp" srcset="thumbs/gallery-074-600.webp 600w, thumbs/gallery-074-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A person sitting beside a blue lake under a clear sky." width="1493" height="2400" loading="lazy" decoding="async"></a><figcaption>Too far out for bad news.</figcaption></figure>
 <figure class="frame"><a class="photo" href="gallery-076.jpg"><img src="thumbs/gallery-076-960.webp" srcset="thumbs/gallery-076-600.webp 600w, thumbs/gallery-076-960.webp 960w" sizes="(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px" alt="A person on a snowy shoreline beside a pale winter lake." width="2400" height="2061" loading="lazy" decoding="async"></a><figcaption>Came all this way to say nothing.</figcaption></figure>
@@ -333,7 +334,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     photo.src = link.href;
     const words = link.closest('figure').querySelector('figcaption');
     const poem = words.querySelector('.rhyme');
-    caption.textContent = poem ? '' : words.textContent;
+    caption.replaceChildren(...(poem ? [] : words.cloneNode(true).childNodes));
     rhyme.replaceChildren(...(poem ? poem.cloneNode(true).childNodes : []));
     viewer.classList.toggle('has-rhyme', Boolean(poem));
     viewer.scrollTop = 0;
