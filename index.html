@@ -127,7 +127,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-
 
 @media(min-width:961px){
 footer{height:max(47vw,600px);text-align:left}
-.sign{display:flex;justify-content:space-between;align-items:center;top:clamp(40px,4vw,96px)}
+.sign{--in:max(var(--gutter),50% - 382px - 6vw);display:flex;justify-content:space-between;align-items:center;inset:clamp(40px,4vw,96px) var(--in) auto}
 .sign>div{justify-items:start}
 .signature{height:78px;margin-top:16px}
 .last{margin:0}
