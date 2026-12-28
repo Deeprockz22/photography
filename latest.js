@@ -165,7 +165,7 @@ Promise.all([read('photos.json', []), read('edits.json', {})]).then(([found, cha
 }).catch(() => {});
 
 // The owner's studio loads only when asked for: #studio in the address, a double tap on the signature,
-// or the "Add a photo" button that appears on a device that is connected.
+// or the "Add a photo" button that appears on a device that has been connected.
 const studio = () => import('./studio.js').then((m) => m.open());
 const add = document.querySelector('.add');
 const viewer = document.querySelector('.viewer');
@@ -187,5 +187,16 @@ asked();
 export function connected() {
   try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch { return null; }
 }
-add.hidden = !connected();
-change.hidden = add.hidden;
+// Once a device has been connected it keeps its buttons, even after the key is gone: pressing one asks for the key again.
+const OWNER = 'glimmer-studio-owner';
+export function buttons(leaving = false) {
+  let owner = Boolean(connected());
+  try {
+    if (leaving) localStorage.removeItem(OWNER);
+    else if (owner) localStorage.setItem(OWNER, 'yes');
+    owner = !leaving && (owner || Boolean(localStorage.getItem(OWNER)));
+  } catch { /* storage is off */ }
+  add.hidden = !owner;
+  change.hidden = !owner;
+}
+buttons();
