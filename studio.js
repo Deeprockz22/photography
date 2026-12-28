@@ -1,6 +1,6 @@
 // The studio: add, edit and remove photos from the page, and change the words of the original ones. Every change is one commit to GitHub, made with the owner's own key.
 // The key stays in this browser and is sent only to api.github.com. Without a valid key nothing here can change the site.
-import {KEY, changed, connected, edit, entry, frame, isOriginal, nextNumber, numbered, original, photos, render, reword, series, views} from './latest.js';
+import {KEY, buttons, changed, connected, edit, entry, frame, isOriginal, nextNumber, numbered, original, photos, render, reword, series, views} from './latest.js';
 
 const OWNER = 'Deeprockz22';
 const REPO = 'photography';
@@ -12,8 +12,9 @@ let key = connected();
 let picked = null; // the photo waiting to be published
 let editing = null; // the published photo being edited
 let busy = false;
+let wanted = null; // the number of a photo to edit once connected
 
-document.head.append(Object.assign(document.createElement('link'), {rel: 'stylesheet', href: 'studio.css'}));
+document.head.append(Object.assign(document.createElement('link'), {rel: 'stylesheet', href: `studio.css${new URL(import.meta.url).search}`}));
 const dialog = document.createElement('dialog');
 dialog.className = 'studio';
 dialog.setAttribute('aria-labelledby', 'studio-title');
@@ -243,7 +244,6 @@ function screen() {
   connect.hidden = Boolean(key);
   desk.hidden = !key;
   $('.leave').hidden = !key;
-  for (const button of document.querySelectorAll('.add, .viewer .edit')) button.hidden = !key;
   if (!key) return;
   if (!write.date.value) write.date.value = today();
   show();
@@ -356,7 +356,9 @@ connect.addEventListener('submit', async (event) => {
     try { (connect.keep.checked ? localStorage : sessionStorage).setItem(KEY, key); } catch { /* storage is off: connected until the page closes */ }
     connect.reset();
     say('');
+    buttons();
     screen();
+    start(wanted);
   } catch (error) {
     key = null;
     say(error.message, true);
@@ -373,20 +375,32 @@ write.addEventListener('input', show);
 file.addEventListener('change', () => pick(file.files[0]));
 write.querySelector('.swap').addEventListener('click', () => file.click());
 write.querySelector('.cancel').addEventListener('click', clear);
-$('.leave').addEventListener('click', () => { forget(); screen(); say('Disconnected. The key is gone from this browser.'); });
+$('.leave').addEventListener('click', () => { forget(); buttons(true); screen(); say('Disconnected. The key is gone from this browser.'); });
 $('.shut').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => { if (location.hash === '#studio') history.replaceState(null, '', location.pathname + location.search); });
+dialog.addEventListener('close', () => {
+  wanted = null;
+  if (location.hash === '#studio') history.replaceState(null, '', location.pathname + location.search);
+});
 dialog.addEventListener('dragover', (event) => event.preventDefault());
 dialog.addEventListener('drop', (event) => { event.preventDefault(); if (key) pick(event.dataTransfer.files[0]); });
 dialog.addEventListener('paste', (event) => { if (key && event.clipboardData.files[0]) pick(event.clipboardData.files[0]); });
 
 addEventListener('beforeunload', (event) => { if (busy) event.preventDefault(); });
 
-// With a photo's number, opens ready to edit that photo.
+function start(no) {
+  wanted = null;
+  if (!no || busy) return;
+  const photo = isOriginal(no) ? original(no) : photos.find((item) => String(item.no) === no);
+  if (photo) begin(photo);
+}
+
+// With a photo's number, opens ready to edit that photo, after connecting if need be.
 export function open(no) {
   if (!dialog.open) dialog.showModal();
   screen();
-  if (!no || !key || busy) return;
-  const photo = isOriginal(no) ? original(no) : photos.find((item) => String(item.no) === no);
-  if (photo) begin(photo);
+  if (key) start(no);
+  else {
+    wanted = no;
+    say(no ? `Connect to edit No. ${no}.` : '');
+  }
 }
