@@ -142,14 +142,15 @@ footer p{text-wrap:balance}
 .more:hover{border-color:transparent}
 .add{position:fixed;z-index:3;right:var(--gutter);bottom:max(20px,env(safe-area-inset-bottom));background:#000;color:#fff;border:1px solid #fff;padding:0 20px}
 .latest[hidden],.more[hidden],.add[hidden],.rhyme[hidden]{display:none}
-.viewer{border:0;padding:0;background:#fff;color:var(--ink);width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:auto}
+.viewer{border:0;padding:0;background:#fff;color:var(--ink);width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:hidden auto}
 .viewer::backdrop{background:#fff}
 .viewer-bar{display:flex;justify-content:space-between;align-items:center;padding:8px var(--gutter)}
 .viewer button{min-width:44px;min-height:44px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 12px}
 .viewer .close{margin-right:-12px}
 .viewer button:hover{color:var(--gold)}
 .index{color:var(--gold)}
-.viewer img{height:calc(100dvh - 160px);object-fit:contain;padding-inline:16px}
+.viewer figure{touch-action:pan-y pinch-zoom}
+.viewer img{height:calc(100dvh - 160px);object-fit:contain;padding-inline:16px;background:center/contain no-repeat content-box}
 .viewer .rhyme:empty{display:none}
 .viewer .rhyme p{white-space:pre-line}
 .has-rhyme figure{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
@@ -389,12 +390,20 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
   const rhyme = viewer.querySelector('.rhyme');
   const index = viewer.querySelector('.index');
   const close = viewer.querySelector('.close');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   let position = 0;
+  let forward = true;
+  let ahead; // held on to, so the browser doesn't drop it halfway
   let opener;
   function show(i) {
+    forward = i >= position;
     position = (i + links.length) % links.length;
     const link = links[position];
-    photo.alt = link.querySelector('img').alt;
+    const small = link.querySelector('img');
+    // The small version stands in until the large one is here, so the words never sit under the previous photo.
+    photo.removeAttribute('src');
+    photo.style.backgroundImage = `url("${small.currentSrc || small.src}")`;
+    photo.alt = small.alt;
     photo.src = link.href;
     const words = link.closest('figure').querySelector('figcaption');
     const poem = words.querySelector('.rhyme');
@@ -406,6 +415,59 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     viewer.dataset.no = link.nextElementSibling.dataset.no;
     index.textContent = `No. ${viewer.dataset.no}, ${place}`;
   }
+  // Once a photo is in, fetch the next one, unless the visitor is saving data.
+  photo.addEventListener('load', () => {
+    photo.style.backgroundImage = '';
+    const {saveData, effectiveType = ''} = navigator.connection || {};
+    if (saveData || effectiveType.includes('2g')) return;
+    const next = links[(position + (forward ? 1 : -1) + links.length) % links.length];
+    ahead = Object.assign(new Image(), {src: next.href});
+  });
+  const place = (x) => {
+    photo.style.translate = x ? `${x}px` : '';
+    photo.style.opacity = x ? 1 - Math.min(.7, Math.abs(x) / innerWidth) : '';
+  };
+  function turn(step) {
+    place(0);
+    show(position + step);
+    if (!still.matches) photo.animate([{opacity: 0, translate: `${step * 32}px`}, {opacity: 1, translate: '0px'}], {duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)'});
+  }
+
+  // Swiping. The photo follows the finger; far enough or fast enough turns to the next one, otherwise it settles back.
+  const figure = viewer.querySelector('figure');
+  let drag = null;
+  function settle() {
+    const {translate, opacity} = photo.style;
+    if (drag?.on && !still.matches) photo.animate([{translate, opacity}, {translate: '0px', opacity: 1}], {duration: 200, easing: 'ease-out'});
+    place(0);
+    drag = null;
+  }
+  figure.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary) settle(); // a second finger means zooming
+    else if (event.pointerType !== 'mouse' && !(visualViewport?.scale > 1.01)) drag = {x: event.clientX, on: false, last: event.clientX, at: event.timeStamp, speed: 0};
+  });
+  figure.addEventListener('pointermove', (event) => {
+    if (!drag || !event.isPrimary) return;
+    const x = event.clientX - drag.x;
+    const time = event.timeStamp - drag.at;
+    if (time > 0) Object.assign(drag, {speed: drag.speed * .4 + (event.clientX - drag.last) / time * .6, last: event.clientX, at: event.timeStamp});
+    if (!drag.on && Math.abs(x) > 8) {
+      drag.on = true;
+      figure.setPointerCapture(event.pointerId);
+    }
+    if (drag.on) place(x);
+  });
+  figure.addEventListener('pointerup', (event) => {
+    if (!drag?.on || !event.isPrimary) { drag = null; return; }
+    const x = event.clientX - drag.x;
+    const far = Math.abs(x) > Math.min(110, innerWidth / 4);
+    const fast = Math.abs(x) > 30 && drag.speed * Math.sign(x) > .35 && event.timeStamp - drag.at < 100; // still moving that way when let go
+    if (!far && !fast) { settle(); return; }
+    drag = null;
+    turn(x < 0 ? 1 : -1);
+  });
+  figure.addEventListener('pointercancel', settle);
+
   function press(event) {
     const link = event.target.closest('.photo');
     if (!link || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -418,16 +480,17 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
   }
   for (const place of places) place.addEventListener('click', press);
   close.addEventListener('click', () => viewer.close());
-  viewer.querySelector('.prev').addEventListener('click', () => show(position - 1));
-  viewer.querySelector('.next').addEventListener('click', () => show(position + 1));
+  viewer.querySelector('.prev').addEventListener('click', () => turn(-1));
+  viewer.querySelector('.next').addEventListener('click', () => turn(1));
   viewer.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      show(position + (event.key === 'ArrowLeft' ? -1 : 1));
+      turn(event.key === 'ArrowLeft' ? -1 : 1);
     }
   });
   viewer.addEventListener('close', () => {
     photo.removeAttribute('src');
+    photo.style.backgroundImage = '';
     if (opener) opener.focus({preventScroll:true});
   });
 })();
