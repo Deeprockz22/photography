@@ -1,15 +1,19 @@
-// The "Latest" section: photos added from the page itself. photos.json lists them, newest first; studio.js writes it.
-const OPEN = 4; // how many show before "Show earlier photos"
+// Photos added from the page itself. photos.json lists them, newest first; studio.js writes it.
+// The newest few open the page under "Latest". Older ones move into the series picked for them, right after its poem.
+const OPEN = 3;
+const SMALL = 6; // small photos a series shows before "Show all"
 const section = document.querySelector('.latest');
 const list = section.querySelector('.notes');
-const more = section.querySelector('.more');
-const total = document.querySelector('.head p');
-const FIRST = document.querySelectorAll('.gallery .photo').length;
+const total = document.querySelector('.total');
+const FIRST = document.querySelectorAll('#gallery .photo').length;
+export const series = Array.from(document.querySelectorAll('.series'), (node) => ({id: node.id, name: node.querySelector('h3').textContent, node}));
 const day = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 export const KEY = 'glimmer-studio-key';
 export let photos = [];
 export const views = new Map(); // photo id -> local copy, for pictures added in this visit
-export const nextNumber = () => FIRST + photos.length + 1;
+// Numbers are given once and stay with the photo, so removing one never renumbers the others.
+export const numbered = (among) => among.map((photo, i) => ({...photo, no: photo.no || FIRST + among.length - i}));
+export const nextNumber = (among = photos) => Math.max(FIRST, ...numbered(among).map(({no}) => no)) + 1;
 
 function make(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -17,45 +21,86 @@ function make(tag, props = {}, ...children) {
   return node;
 }
 
-// Words are only ever added as text, never as markup.
-export function entry(photo, number) {
-  const ratio = photo.width / photo.height;
+function picture(photo, sizes) {
   const view = views.get(photo.id);
   const img = make('img', {alt: photo.alt || photo.title || '', width: photo.width, height: photo.height, loading: 'lazy', decoding: 'async'});
   if (photo.thumbs.length && !view) {
-    img.sizes = ratio > 1.5 ? '(max-width:1440px) 91vw, 1310px' : '(max-width:760px) 91vw, (max-width:1440px) 43vw, 620px';
+    img.sizes = sizes;
     img.srcset = photo.thumbs.map(({src, w}) => `${src} ${w}w`).join(', ');
   }
   img.src = view || photo.thumbs.at(-1)?.src || photo.file;
+  return make('a', {className: 'photo', href: view || photo.file}, img);
+}
+
+// Words are only ever added as text, never as markup.
+function told(photo) {
   const words = make('div', {className: 'rhyme'});
   if (photo.title) words.append(make('h3', {textContent: photo.title}));
   if (photo.words) words.append(make('p', {textContent: photo.words}));
   if (photo.date) words.append(make('time', {dateTime: photo.date, textContent: day.format(new Date(photo.date))}));
-  const link = make('a', {className: 'photo', href: view || photo.file}, img);
-  const figure = make('figure', {className: ratio > 1.5 ? 'note broad' : 'note'}, link,
-    make('figcaption', {}, make('span', {className: 'no', textContent: `No. ${number}`}), words));
+  return words;
+}
+
+// How a photo looks while it is new, at the top of the page.
+export function entry(photo) {
+  const ratio = photo.width / photo.height;
+  const sizes = ratio > 1.5 ? '(max-width:1440px) 91vw, 1310px' : '(max-width:760px) 91vw, (max-width:1440px) 43vw, 620px';
+  const figure = make('figure', {className: ratio > 1.5 ? 'note broad' : 'note'}, picture(photo, sizes),
+    make('figcaption', {}, make('span', {className: 'no', textContent: `No. ${photo.no}`}), told(photo)));
+  figure.lastChild.dataset.no = photo.no;
   figure.style.setProperty('--ratio', ratio);
   return figure;
 }
 
+// How it looks later, inside its series: a small photo with one line. The large view still has every word.
+export function frame(photo) {
+  const words = told(photo);
+  words.hidden = true;
+  const figure = make('figure', {className: 'frame added'}, picture(photo, '(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px'),
+    make('figcaption', {}, photo.title || photo.words.split('\n')[0], words));
+  figure.lastChild.dataset.no = photo.no;
+  return figure;
+}
+
+function settle({node}, added) {
+  node.querySelectorAll('.added').forEach((figure) => figure.remove());
+  const grid = node.querySelector('.gallery');
+  const opener = grid.querySelector('.pair:first-child');
+  const figures = added.map(frame);
+  if (opener) opener.after(...figures);
+  else grid.prepend(...figures);
+  let small = 0;
+  for (const figure of grid.children) {
+    const row = figure.matches('.pair, .wide');
+    if (!row) small += 1;
+    figure.classList.toggle('rest', row ? figure !== opener : small > SMALL);
+  }
+  const count = grid.children.length;
+  node.querySelector('header p').textContent = `${count} photographs`;
+  if (!node.matches('.all')) node.querySelector('.more').textContent = `Show all ${count}`;
+}
+
 export function render(next = photos) {
-  photos = next;
-  const all = more.dataset.all || photos.length <= OPEN;
-  list.replaceChildren(...photos.map((photo, i) => {
-    const figure = entry(photo, FIRST + photos.length - i);
-    figure.hidden = !all && i >= OPEN;
-    return figure;
-  }));
-  more.hidden = Boolean(all);
+  photos = numbered(next);
+  list.replaceChildren(...photos.slice(0, OPEN).map(entry));
   section.hidden = !photos.length;
+  const older = photos.slice(OPEN);
+  const known = new Set(series.map(({id}) => id));
+  series.forEach((one, i) => settle(one, older.filter((photo) => (known.has(photo.series) ? photo.series === one.id : i === series.length - 1))));
   total.textContent = `${FIRST + photos.length} photographs`;
 }
 
-more.addEventListener('click', () => {
-  more.dataset.all = 1;
-  render();
-  list.children[OPEN].querySelector('a').focus({preventScroll: true});
-});
+for (const {node} of series) {
+  const more = node.querySelector('.more');
+  more.setAttribute('aria-expanded', 'false');
+  more.addEventListener('click', () => {
+    const all = node.classList.toggle('all');
+    const {length} = node.querySelector('.gallery').children;
+    more.textContent = all ? 'Show fewer' : `Show all ${length}`;
+    more.setAttribute('aria-expanded', all);
+    if (!all) node.scrollIntoView({behavior: 'instant'});
+  });
+}
 
 let moved = false;
 for (const kind of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(kind, () => { moved = true; }, {once: true, passive: true});

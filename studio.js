@@ -1,6 +1,6 @@
 // The studio: add, edit and remove photos from the page. Every change is one commit to GitHub, made with the owner's own key.
 // The key stays in this browser and is sent only to api.github.com. Without a valid key nothing here can change the site.
-import {KEY, connected, entry, nextNumber, photos, render, views} from './latest.js';
+import {KEY, connected, entry, frame, nextNumber, numbered, photos, render, series, views} from './latest.js';
 
 const OWNER = 'Deeprockz22';
 const REPO = 'photography';
@@ -37,6 +37,7 @@ dialog.innerHTML = `
 <button type="button" class="swap" hidden>Choose another photo</button>
 <label>Title<input name="title" maxlength="80" autocomplete="off"></label>
 <label>Description<textarea name="words" rows="6" maxlength="2000" required></textarea></label>
+<label>Series<small>Where it lives in the gallery once newer photos take its place at the top.</small><select name="series" required></select></label>
 <label>Date<input name="date" type="date" required></label>
 <label>What’s in the photo<small>For visitors who can’t see it. Optional.</small><input name="alt" maxlength="200" autocomplete="off"></label>
 <div class="acts"><button class="go">Publish</button><button type="button" class="cancel" hidden>Cancel</button></div>
@@ -47,6 +48,7 @@ dialog.innerHTML = `
 document.body.append(dialog);
 
 const $ = (selector) => dialog.querySelector(selector);
+$('[name=series]').append(new Option('Choose a series', ''), ...series.map(({id, name}) => new Option(name, id)));
 const connect = $('.connect');
 const desk = $('.desk');
 const write = $('.write');
@@ -169,9 +171,10 @@ async function prepare(chosen) {
 }
 
 /* Screen */
+const NAMES = ['title', 'words', 'series', 'date', 'alt'];
 const fields = () => {
   const data = new FormData(write);
-  return Object.fromEntries(['title', 'words', 'date', 'alt'].map((name) => [name, data.get(name).trim()]));
+  return Object.fromEntries(NAMES.map((name) => [name, data.get(name).trim()]));
 };
 
 function show() {
@@ -182,10 +185,14 @@ function show() {
   write.querySelector('.cancel').hidden = !editing;
   go.textContent = editing ? 'Save changes' : 'Publish';
   if (!photo) return;
-  const number = editing ? nextNumber() - 1 - photos.findIndex(({id}) => id === editing.id) : nextNumber();
-  const figure = entry({...photo, ...fields()}, number);
-  figure.querySelector('a').removeAttribute('href');
-  preview.append(figure);
+  const draft = {no: nextNumber(), ...photo, ...fields()};
+  const place = series.find(({id}) => id === draft.series)?.name;
+  const looks = [['At the top of the page', entry(draft)], [place ? `Later, in ${place}` : 'Later, in its series', frame(draft)]];
+  for (const [name, figure] of looks) {
+    figure.querySelector('a').removeAttribute('href');
+    preview.append(Object.assign(document.createElement('h3'), {className: 'when', textContent: name}), Object.assign(document.createElement('div'), {className: 'as'}));
+    preview.lastChild.append(figure);
+  }
 }
 
 function mine() {
@@ -228,7 +235,7 @@ function screen() {
 
 function begin(photo) {
   editing = photo;
-  for (const name of ['title', 'words', 'date', 'alt']) write[name].value = photo[name] || '';
+  for (const name of NAMES) write[name].value = photo[name] || '';
   say('');
   show();
   dialog.scrollTo({top: 0});
@@ -292,7 +299,10 @@ function publish() {
   const {files, facts} = picked;
   const photo = {...facts, ...fields()};
   const {id} = photo;
-  run('Uploading…', () => save(`Add photo: ${label(photo)}`, files, (list) => [photo, ...list.filter((item) => item.id !== id)]),
+  run('Uploading…', () => save(`Add photo: ${label(photo)}`, files, (list) => {
+    const others = list.filter((item) => item.id !== id);
+    return [{...photo, no: nextNumber(others)}, ...numbered(others)];
+  }),
     clear, (found) => found.some((item) => item.id === id));
 }
 

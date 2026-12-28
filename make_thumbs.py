@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "thumbs"
-WIDE = set(re.findall(r'class="frame wide"><a class="photo" href="(gallery-\d+)\.jpg', (ROOT / "index.html").read_text()))
+WIDE = set(re.findall(r'class="frame wide[^"]*"[^>]*><a class="photo" href="(gallery-\d+)\.jpg', (ROOT / "index.html").read_text()))
 
 
 def make(path):
