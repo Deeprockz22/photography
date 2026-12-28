@@ -8,7 +8,10 @@ Press Studio at the top of the page. The first time, it asks for a GitHub key (a
 
 The three newest photos open the page under Latest. When a fourth arrives, the oldest of the three moves into its series in the gallery, right after the opening poem. A photo keeps its number for good.
 
+To change the words of any photo, or move it to another series, open it on the page and press Edit. The button only shows on a device that is connected.
+
 - `photos.json` lists the added photos, newest first. `uploads/` holds the files.
+- `edits.json` holds changes made from the page to the original photos (words, series, description), by photo number. Anything not in it is shown as written in `index.html`.
 - `latest.js` shows them on the page. `studio.js` and `studio.css` are the upload screen, loaded only when it is opened.
 - The series are the `<section class="series">` blocks in `index.html`. The studio reads their names from there.
 - `share.jpg` is the picture shown when the link is shared.
