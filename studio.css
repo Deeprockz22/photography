@@ -36,6 +36,8 @@
 .preview .note{--tall:56svh!important;gap:clamp(18px,3vw,44px)!important}
 .preview .note h3{font-size:clamp(26px,2.6vw,38px)!important}
 .preview .frame{width:min(220px,60%)}
+.preview .wide,.preview .pair{width:100%}
+.tip{grid-column:1/-1;color:var(--soft)}
 .write>label:first-of-type{margin-top:0}
 .acts{display:flex;gap:8px;margin-top:28px}
 .studio .swap{padding:0;margin:-10px 0 10px;text-decoration:underline;text-underline-offset:.4em}

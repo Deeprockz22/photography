@@ -1,4 +1,5 @@
 // Photos added from the page itself. photos.json lists them, newest first; studio.js writes it.
+// edits.json holds changes to the original photos in index.html, by number.
 // The newest few open the page under "Latest". Older ones move into the series picked for them, right after its poem.
 const OPEN = 3;
 const SMALL = 6; // small photos a series shows before "Show all"
@@ -10,6 +11,7 @@ export const series = Array.from(document.querySelectorAll('.series'), (node) =>
 const day = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 export const KEY = 'glimmer-studio-key';
 export let photos = [];
+let edits = {};
 export const views = new Map(); // photo id -> local copy, for pictures added in this visit
 // Numbers are given once and stay with the photo, so removing one never renumbers the others.
 export const numbered = (among) => among.map((photo, i) => ({...photo, no: photo.no || FIRST + among.length - i}));
@@ -62,13 +64,59 @@ export function frame(photo) {
   return figure;
 }
 
-function settle({node}, added) {
-  node.querySelectorAll('.added').forEach((figure) => figure.remove());
+// The original photos, as written in index.html. A poem has a title and lines; a caption's second line shows smaller, below the first.
+const originals = new Map();
+for (const {id, node} of series) {
+  for (const figure of node.querySelectorAll('.frame')) {
+    const caption = figure.querySelector('figcaption');
+    const poem = caption.querySelector('.rhyme');
+    const words = poem ? Array.from(poem.querySelectorAll('span'), (line) => line.textContent) : Array.from(caption.childNodes, (line) => line.textContent);
+    originals.set(caption.dataset.no, {figure, poem: Boolean(poem), title: poem ? poem.querySelector('h3').textContent : '', words: words.join('\n'), series: id, alt: figure.querySelector('img').alt});
+  }
+}
+const now = (no) => ({...originals.get(no), ...edits[no]});
+export const isOriginal = (no) => originals.has(no);
+export const original = (no) => ({...now(no), no, original: true});
+
+// Only what differs from index.html is kept.
+export function changed(no, values) {
+  const first = originals.get(no);
+  const entries = Object.entries(values).filter(([name, value]) => value !== first[name]);
+  return entries.length ? Object.fromEntries(entries) : null;
+}
+
+export function reword(figure, {poem, title, words, alt}) {
+  figure.querySelector('img').alt = alt;
+  const caption = figure.querySelector('figcaption');
+  const lines = words.split('\n');
+  if (poem) {
+    const name = caption.querySelector('h3');
+    name.textContent = title;
+    name.hidden = !title;
+    caption.querySelector('p').replaceChildren(...lines.map((line) => make('span', {textContent: line || '\u00a0'})));
+  } else {
+    const [first, ...rest] = lines.filter(Boolean);
+    caption.replaceChildren(first, ...rest.map((line) => make('small', {textContent: line})));
+  }
+  return figure;
+}
+
+export function edit(next) {
+  for (const no of new Set([...Object.keys(edits), ...Object.keys(next)])) {
+    if (originals.has(no)) reword(originals.get(no).figure, {...originals.get(no), ...next[no]});
+  }
+  edits = next;
+  render();
+}
+
+function settle({id, node}, added) {
   const grid = node.querySelector('.gallery');
-  const opener = grid.querySelector('.pair:first-child');
-  const figures = added.map(frame);
-  if (opener) opener.after(...figures);
-  else grid.prepend(...figures);
+  const stay = [];
+  const moved = [];
+  for (const [no, first] of originals) if (now(no).series === id) (first.series === id ? stay : moved).push(first.figure);
+  const opener = stay[0]?.matches('.pair') ? stay.shift() : null;
+  const next = [...(opener ? [opener] : []), ...added.map(frame), ...moved, ...stay];
+  if (next.length !== grid.children.length || next.some((figure, i) => figure !== grid.children[i])) grid.replaceChildren(...next);
   let small = 0;
   for (const figure of grid.children) {
     const row = figure.matches('.pair, .wide');
@@ -104,9 +152,12 @@ for (const {node} of series) {
 
 let moved = false;
 for (const kind of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(kind, () => { moved = true; }, {once: true, passive: true});
-fetch('photos.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : [])).then((found) => {
-  if (!found.length || photos.length) return;
-  render(found);
+const read = (file, empty) => fetch(file, {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
+Promise.all([read('photos.json', []), read('edits.json', {})]).then(([found, changes]) => {
+  if (photos.length || Object.keys(edits).length) return;
+  if (Object.keys(changes).length) edit(changes);
+  if (found.length) render(found);
+  else if (!Object.keys(changes).length) return;
   // The new section sits above the poems and the gallery, so land on the right spot again.
   const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   // More than once, because the browser may still be gliding to the old spot.
@@ -117,6 +168,13 @@ fetch('photos.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : [])).th
 // or the "Add a photo" button that appears on a device that is connected.
 const studio = () => import('./studio.js').then((m) => m.open());
 const add = document.querySelector('.add');
+const viewer = document.querySelector('.viewer');
+const change = viewer.querySelector('.edit');
+change.addEventListener('click', () => {
+  const {no} = viewer.dataset;
+  viewer.close();
+  import('./studio.js').then((m) => m.open(no));
+});
 let tapped = 0;
 document.querySelector('.signature').addEventListener('click', (event) => {
   if (event.timeStamp - tapped < 500) studio();
@@ -130,3 +188,4 @@ export function connected() {
   try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch { return null; }
 }
 add.hidden = !connected();
+change.hidden = add.hidden;

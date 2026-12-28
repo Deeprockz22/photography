@@ -1,6 +1,6 @@
-// The studio: add, edit and remove photos from the page. Every change is one commit to GitHub, made with the owner's own key.
+// The studio: add, edit and remove photos from the page, and change the words of the original ones. Every change is one commit to GitHub, made with the owner's own key.
 // The key stays in this browser and is sent only to api.github.com. Without a valid key nothing here can change the site.
-import {KEY, connected, entry, frame, nextNumber, numbered, photos, render, series, views} from './latest.js';
+import {KEY, changed, connected, edit, entry, frame, isOriginal, nextNumber, numbered, original, photos, render, reword, series, views} from './latest.js';
 
 const OWNER = 'Deeprockz22';
 const REPO = 'photography';
@@ -35,14 +35,15 @@ dialog.innerHTML = `
 <div class="look"><label class="drop"><input type="file" accept="image/*"><b>Choose a photo</b><span>or drop one here</span></label><div class="preview" aria-label="Preview"></div></div>
 <form class="write">
 <button type="button" class="swap" hidden>Choose another photo</button>
-<label>Title<input name="title" maxlength="80" autocomplete="off"></label>
-<label>Description<textarea name="words" rows="6" maxlength="2000" required></textarea></label>
-<label>Series<small>Where it lives in the gallery once newer photos take its place at the top.</small><select name="series" required></select></label>
-<label>Date<input name="date" type="date" required></label>
+<label class="titled">Title<input name="title" maxlength="80" autocomplete="off"></label>
+<label><span class="about">Description</span><small class="hint" hidden></small><textarea name="words" rows="6" maxlength="2000" required></textarea></label>
+<label>Series<small class="when-new">Where it lives in the gallery once newer photos take its place at the top.</small><select name="series" required></select></label>
+<label class="dated">Date<input name="date" type="date" required></label>
 <label>What’s in the photo<small>For visitors who can’t see it. Optional.</small><input name="alt" maxlength="200" autocomplete="off"></label>
 <div class="acts"><button class="go">Publish</button><button type="button" class="cancel" hidden>Cancel</button></div>
 <p class="say" role="status"></p>
 </form>
+<p class="tip">To change the words of any photo, or move it to another series, open it on the page and press Edit.</p>
 <section class="mine" hidden><h3>Photos you’ve added</h3><ul></ul></section>
 </div>`;
 document.body.append(dialog);
@@ -97,7 +98,7 @@ const base64 = (blob) => new Promise((done, fail) => {
 
 // Files and the updated list go up together, so the page never sees one without the other.
 // If something else changed the site in the meantime, start again from the newest version.
-async function save(message, files, change) {
+async function save(message, files, change, name = 'photos.json') {
   const tree = [];
   for (const {path, blob} of files) {
     const sha = blob ? (await api('git/blobs', {method: 'POST', body: {content: await base64(blob), encoding: 'base64'}})).sha : null;
@@ -105,9 +106,9 @@ async function save(message, files, change) {
   }
   for (let attempt = 1; ; attempt += 1) {
     const {object: {sha: head}} = await api(`git/ref/heads/${BRANCH}`);
-    const next = change(JSON.parse(await api(`contents/photos.json?ref=${head}`, {raw: true})));
+    const next = change(JSON.parse(await api(`contents/${name}?ref=${head}`, {raw: true})));
     const {tree: {sha: base}} = await api(`git/commits/${head}`);
-    const made = await api('git/trees', {method: 'POST', body: {base_tree: base, tree: [...tree, {path: 'photos.json', mode: '100644', type: 'blob', content: `${JSON.stringify(next, null, 1)}\n`}]}});
+    const made = await api('git/trees', {method: 'POST', body: {base_tree: base, tree: [...tree, {path: name, mode: '100644', type: 'blob', content: `${JSON.stringify(next, null, 1)}\n`}]}});
     const commit = await api('git/commits', {method: 'POST', body: {message, tree: made.sha, parents: [head]}});
     try {
       await api(`git/refs/heads/${BRANCH}`, {method: 'PATCH', body: {sha: commit.sha}});
@@ -118,10 +119,10 @@ async function save(message, files, change) {
   }
 }
 
-async function untilLive(test) {
+async function untilLive(test, name) {
   for (let i = 0; i < 24; i += 1) {
     await new Promise((done) => setTimeout(done, 8000));
-    const found = await fetch(`photos.json?t=${Date.now()}`, {cache: 'no-store'}).then((r) => r.json()).catch(() => null);
+    const found = await fetch(`${name}?t=${Date.now()}`, {cache: 'no-store'}).then((r) => r.json()).catch(() => null);
     if (found && test(found)) return true;
   }
   return false;
@@ -174,7 +175,7 @@ async function prepare(chosen) {
 const NAMES = ['title', 'words', 'series', 'date', 'alt'];
 const fields = () => {
   const data = new FormData(write);
-  return Object.fromEntries(NAMES.map((name) => [name, data.get(name).trim()]));
+  return Object.fromEntries(NAMES.map((name) => [name, (data.get(name) ?? '').trim()]));
 };
 
 function show() {
@@ -184,15 +185,31 @@ function show() {
   write.querySelector('.swap').hidden = !picked || Boolean(editing);
   write.querySelector('.cancel').hidden = !editing;
   go.textContent = editing ? 'Save changes' : 'Publish';
+  const old = Boolean(photo?.original);
+  $('.titled').hidden = old && !photo.poem;
+  $('.dated').hidden = old;
+  write.date.disabled = old;
+  $('.when-new').hidden = old;
+  $('.about').textContent = !old ? 'Description' : photo.poem ? 'Poem' : 'Caption';
+  $('.hint').hidden = !old;
+  $('.hint').textContent = photo?.poem ? 'One line of the poem per line.' : 'A second line shows smaller, below the first.';
   if (!photo) return;
+  if (old) {
+    const draft = {...photo, ...fields()};
+    if (draft.words) look(series.find(({id}) => id === draft.series)?.name || 'Choose a series', reword(photo.figure.cloneNode(true), draft));
+    return;
+  }
   const draft = {no: nextNumber(), ...photo, ...fields()};
   const place = series.find(({id}) => id === draft.series)?.name;
-  const looks = [['At the top of the page', entry(draft)], [place ? `Later, in ${place}` : 'Later, in its series', frame(draft)]];
-  for (const [name, figure] of looks) {
-    figure.querySelector('a').removeAttribute('href');
-    preview.append(Object.assign(document.createElement('h3'), {className: 'when', textContent: name}), Object.assign(document.createElement('div'), {className: 'as'}));
-    preview.lastChild.append(figure);
-  }
+  look('At the top of the page', entry(draft));
+  look(place ? `Later, in ${place}` : 'Later, in its series', frame(draft));
+}
+
+function look(name, figure) {
+  figure.classList.remove('rest');
+  figure.querySelector('a').removeAttribute('href');
+  preview.append(Object.assign(document.createElement('h3'), {className: 'when', textContent: name}), Object.assign(document.createElement('div'), {className: 'as'}));
+  preview.lastChild.append(figure);
 }
 
 function mine() {
@@ -226,7 +243,7 @@ function screen() {
   connect.hidden = Boolean(key);
   desk.hidden = !key;
   $('.leave').hidden = !key;
-  document.querySelector('.add').hidden = !key;
+  for (const button of document.querySelectorAll('.add, .viewer .edit')) button.hidden = !key;
   if (!key) return;
   if (!write.date.value) write.date.value = today();
   show();
@@ -239,7 +256,7 @@ function begin(photo) {
   say('');
   show();
   dialog.scrollTo({top: 0});
-  write.title.focus({preventScroll: true});
+  (photo.original && !photo.poem ? write.words : write.title).focus({preventScroll: true});
 }
 
 function clear() {
@@ -271,17 +288,17 @@ function forget() {
 }
 
 // Runs one change at a time and keeps everything typed if it fails.
-async function run(working, job, done, live) {
+async function run(working, job, done, live, name = 'photos.json') {
   if (busy) return;
   busy = true;
   desk.classList.add('busy');
   say(working);
   try {
-    render(await job());
+    (name === 'photos.json' ? render : edit)(await job());
     done();
     mine();
     say('Saved to GitHub. It will be on the live page in about a minute.');
-    untilLive(live).then((yes) => {
+    untilLive(live, name).then((yes) => {
       if (yes && !busy) say('It’s live.');
     });
   } catch (error) {
@@ -304,6 +321,16 @@ function publish() {
     return [{...photo, no: nextNumber(others)}, ...numbered(others)];
   }),
     clear, (found) => found.some((item) => item.id === id));
+}
+
+function updateOriginal() {
+  const {no, poem} = editing;
+  const {title, words, series: place, alt} = fields();
+  const now = changed(no, {...(poem && {title}), words: words.replace(/[ \t]+$/gm, ''), series: place, alt});
+  run('Saving…', () => save(`Edit photo No. ${no}`, [], (list) => {
+    const {[no]: before, ...others} = list;
+    return now ? {...others, [no]: now} : others;
+  }, 'edits.json'), clear, (found) => JSON.stringify(found[no]) === JSON.stringify(now || undefined), 'edits.json');
 }
 
 function update() {
@@ -337,7 +364,8 @@ connect.addEventListener('submit', async (event) => {
 });
 write.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (editing) update();
+  if (editing?.original) updateOriginal();
+  else if (editing) update();
   else if (picked) publish();
   else say('Choose a photo first.', true);
 });
@@ -354,7 +382,11 @@ dialog.addEventListener('paste', (event) => { if (key && event.clipboardData.fil
 
 addEventListener('beforeunload', (event) => { if (busy) event.preventDefault(); });
 
-export function open() {
+// With a photo's number, opens ready to edit that photo.
+export function open(no) {
   if (!dialog.open) dialog.showModal();
   screen();
+  if (!no || !key || busy) return;
+  const photo = isOriginal(no) ? original(no) : photos.find((item) => String(item.no) === no);
+  if (photo) begin(photo);
 }
