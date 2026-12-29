@@ -1,5 +1,31 @@
 [
  {
+  "id": "20261229-meinv9n",
+  "file": "uploads/20261229-meinv9n.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-meinv9n-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-meinv9n-960.webp",
+    "w": 960
+   },
+   {
+    "src": "uploads/20261229-meinv9n-1400.webp",
+    "w": 1400
+   }
+  ],
+  "width": 1799,
+  "height": 2400,
+  "title": "Over the harbour",
+  "words": "Fireworks from the roof, with a ladder for a front-row seat.",
+  "date": "2026-12-29",
+  "alt": "Fireworks bursting over a harbour at night, lit boats below and a metal ladder in the foreground.",
+  "series": "after-dark",
+  "no": 118
+ },
+ {
   "id": "20261229-8g8ohcv",
   "file": "uploads/20261229-8g8ohcv.jpg",
   "thumbs": [
