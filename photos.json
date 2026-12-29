@@ -1,5 +1,57 @@
 [
  {
+  "id": "20261229-u2o5q1s",
+  "file": "uploads/20261229-u2o5q1s.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-u2o5q1s-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-u2o5q1s-960.webp",
+    "w": 960
+   },
+   {
+    "src": "uploads/20261229-u2o5q1s-1400.webp",
+    "w": 1400
+   }
+  ],
+  "width": 1800,
+  "height": 2400,
+  "title": "Late pages",
+  "words": "Everything worth keeping, written down before sleep.",
+  "date": "2026-12-29",
+  "alt": "A notebook of handwritten lists and a pen on a desk under a lamp, the rest falling into shadow.",
+  "series": "indoors",
+  "no": 112
+ },
+ {
+  "id": "20261229-qzhq65r",
+  "file": "uploads/20261229-qzhq65r.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-qzhq65r-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-qzhq65r-960.webp",
+    "w": 960
+   },
+   {
+    "src": "uploads/20261229-qzhq65r-1400.webp",
+    "w": 1400
+   }
+  ],
+  "width": 1800,
+  "height": 2400,
+  "title": "Make a wish",
+  "words": "One breath, and the whole field goes with it.",
+  "date": "2026-12-29",
+  "alt": "A dandelion clock held up against the low sun, with a green field and hills behind it.",
+  "series": "leaves-and-sky",
+  "no": 111
+ },
+ {
   "id": "20261229-h0zan1b",
   "file": "uploads/20261229-h0zan1b.jpg",
   "thumbs": [
