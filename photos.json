@@ -1,5 +1,49 @@
 [
  {
+  "id": "20261229-8idhdjn",
+  "file": "uploads/20261229-8idhdjn.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-8idhdjn-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-8idhdjn-960.webp",
+    "w": 960
+   }
+  ],
+  "width": 1206,
+  "height": 1972,
+  "title": "New leaves",
+  "words": "Spring, deciding to try again.",
+  "date": "2026-12-29",
+  "alt": "A young sprig of green and pink leaves against a clear blue sky.",
+  "series": "leaves-and-sky",
+  "no": 120
+ },
+ {
+  "id": "20261229-ysj93b9",
+  "file": "uploads/20261229-ysj93b9.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-ysj93b9-1100.webp",
+    "w": 1100
+   },
+   {
+    "src": "uploads/20261229-ysj93b9-1800.webp",
+    "w": 1800
+   }
+  ],
+  "width": 2400,
+  "height": 1293,
+  "title": "Pink, in the dark",
+  "words": "One flower lit like it knows it is being looked at.",
+  "date": "2026-12-29",
+  "alt": "A pink chrysanthemum in full bloom against dark green leaves, with a second bud below it.",
+  "series": "leaves-and-sky",
+  "no": 119
+ },
+ {
   "id": "20261229-meinv9n",
   "file": "uploads/20261229-meinv9n.jpg",
   "thumbs": [
