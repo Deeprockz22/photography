@@ -1,5 +1,31 @@
 [
  {
+  "id": "20261229-bcir1gp",
+  "file": "uploads/20261229-bcir1gp.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-bcir1gp-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-bcir1gp-960.webp",
+    "w": 960
+   },
+   {
+    "src": "uploads/20261229-bcir1gp-1400.webp",
+    "w": 1400
+   }
+  ],
+  "width": 1916,
+  "height": 2400,
+  "title": "A line worth keeping",
+  "words": "Some sentences have to be copied out by hand to be believed.",
+  "date": "2026-12-29",
+  "alt": "A handwritten note in Telugu on a lined notebook page, dated 22 April 2023, with a pen resting on the paper.",
+  "series": "indoors",
+  "no": 122
+ },
+ {
   "id": "20261229-29hcqg9",
   "file": "uploads/20261229-29hcqg9.jpg",
   "thumbs": [
