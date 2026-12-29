@@ -162,7 +162,7 @@ Promise.all([read('photos.json', []), read('edits.json', {})]).then(([found, cha
   const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   // More than once, because the browser may still be gliding to the old spot.
   if (target) for (const wait of [0, 400, 1200]) setTimeout(() => { if (!moved) target.scrollIntoView({behavior: 'instant'}); }, wait);
-}).catch(() => {});
+}).catch(() => {}).finally(() => dispatchEvent(new Event('photos-ready'))); // uploads and edited words are in
 
 // The owner's studio loads only when asked for: #studio in the address, a double tap on the signature,
 // or the "Add a photo" button that appears on a device that has been connected.

@@ -8,6 +8,8 @@ Press Studio at the top of the page. The first time, it asks for a GitHub key (a
 
 The three newest photos open the page under Latest. When a fourth arrives, the oldest of the three moves into its series in the gallery, right after the opening poem. A photo keeps its number for good.
 
+Every photo has its own address, such as `#no-45`: open it and press Share to send it.
+
 To change the words of any photo, or move it to another series, open it on the page and press Edit. The button only shows on a device that has been connected to the studio.
 
 - `photos.json` lists the added photos, newest first. `uploads/` holds the files.
