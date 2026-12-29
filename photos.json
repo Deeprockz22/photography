@@ -1,5 +1,31 @@
 [
  {
+  "id": "20261229-lqk2hiw",
+  "file": "uploads/20261229-lqk2hiw.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-lqk2hiw-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-lqk2hiw-960.webp",
+    "w": 960
+   },
+   {
+    "src": "uploads/20261229-lqk2hiw-1400.webp",
+    "w": 1400
+   }
+  ],
+  "width": 2046,
+  "height": 1534,
+  "title": "Two slices",
+  "words": "A small celebration, cut in two.",
+  "date": "2026-12-29",
+  "alt": "Two slices of layered cake, one dark chocolate and one with berries, each topped with a strawberry.",
+  "series": "indoors",
+  "no": 114
+ },
+ {
   "id": "20261229-piptjrr",
   "file": "uploads/20261229-piptjrr.jpg",
   "thumbs": [
