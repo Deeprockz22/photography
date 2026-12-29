@@ -601,7 +601,11 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
   const COUNTER = 'https://manideepjakka.goatcounter.com/counter/';
   const counts = new Map(); // photo id -> likes, once known
   const asked = new Set();
-  let failures = 0; // in a row; after a few, stop asking
+  const waiting = []; // ids still to ask about
+  let busy = 0; // requests under way, two at most, to go easy on the counter
+  let failures = 0; // in a row
+  let rests = 0; // pauses taken because it wasn't answering
+  let off = false; // the owner has the counter switched off
   function paint(button) {
     const id = button.dataset.like;
     const n = counts.get(id);
@@ -610,18 +614,35 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     button.querySelector('span').textContent = n || '';
   }
   const repaint = (id) => { for (const same of document.querySelectorAll(`.like[data-like="${id}"]`)) paint(same); };
-  async function ask(id) {
+  function ask(id) {
     const local = /^(localhost|127\.)/.test(location.hostname) && !window.goatcounter?.allow_local; // as count.js does
-    if (!id || local || asked.has(id) || failures >= 3) return;
+    if (!id || local || off || asked.has(id)) return;
     asked.add(id);
+    waiting.push(id);
+    next();
+  }
+  // After three failures in a row, wait a while and carry on; after the third wait, give up for this visit.
+  function next() {
+    while (busy < 2 && waiting.length && failures < 3 && !off) fetchCount(waiting.shift());
+  }
+  async function fetchCount(id) {
+    busy += 1;
     try {
-      const answer = await fetch(`${COUNTER}like-${id}.json`);
-      if (!answer.ok && answer.status !== 404) throw new Error('counter is off'); // 404: nobody yet
+      const answer = await fetch(`${COUNTER}like-${id}.json`, {signal: AbortSignal.timeout?.(8000)});
+      if (answer.status === 403) { off = true; return; }
+      if (!answer.ok && answer.status !== 404) throw new Error('counter trouble'); // 404: nobody yet
       const found = answer.ok ? Number(String((await answer.json()).count).replace(/\D/g, '')) : 0;
       failures = 0;
       counts.set(id, Math.max(found || 0, counts.get(id) || 0, liked.has(id) ? 1 : 0));
       repaint(id);
-    } catch { failures += 1; }
+    } catch {
+      waiting.push(id);
+      failures += 1;
+      if (failures === 3 && rests < 3) setTimeout(() => { rests += 1; failures = 0; next(); }, 20000 * (rests + 1));
+    } finally {
+      busy -= 1;
+      next();
+    }
   }
   const near = new IntersectionObserver((seen) => {
     for (const {isIntersecting, target} of seen) if (isIntersecting) { near.unobserve(target); ask(target.dataset.like); }
