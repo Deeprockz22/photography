@@ -1,5 +1,49 @@
 [
  {
+  "id": "20261229-f6lkcq6",
+  "file": "uploads/20261229-f6lkcq6.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-f6lkcq6-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-f6lkcq6-960.webp",
+    "w": 960
+   }
+  ],
+  "width": 1345,
+  "height": 2400,
+  "title": "Reading in the dark",
+  "words": "One page at a time, by the light it makes for itself.",
+  "date": "2026-12-29",
+  "alt": "A hand holding an open book in near darkness, the pages lit enough to read.",
+  "series": "indoors",
+  "no": 116
+ },
+ {
+  "id": "20261229-y3k05df",
+  "file": "uploads/20261229-y3k05df.jpg",
+  "thumbs": [
+   {
+    "src": "uploads/20261229-y3k05df-600.webp",
+    "w": 600
+   },
+   {
+    "src": "uploads/20261229-y3k05df-960.webp",
+    "w": 960
+   }
+  ],
+  "width": 1350,
+  "height": 2400,
+  "title": "One line up",
+  "words": "A plane crossed the sunset and left its line standing.",
+  "date": "2026-12-29",
+  "alt": "A single contrail rising straight up from behind a rooftop into a blue dusk sky with golden clouds.",
+  "series": "leaves-and-sky",
+  "no": 115
+ },
+ {
   "id": "20261229-lqk2hiw",
   "file": "uploads/20261229-lqk2hiw.jpg",
   "thumbs": [
