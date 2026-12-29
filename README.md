@@ -8,7 +8,7 @@ Press Studio at the top of the page. The first time, it asks for a GitHub key (a
 
 The three newest photos open the page under Latest. When a fourth arrives, the oldest of the three moves into its series in the gallery, right after the opening poem. A photo keeps its number for good.
 
-Visitors can like an open photo with the heart, once per photo on each device. Likes and visits are counted by GoatCounter: see them at https://manideepjakka.goatcounter.com, where a like on No. 45 shows as `like-45`. `count.js` is a copy of GoatCounter's script.
+Visitors can like a photo with the heart under it, once per photo on each device. Likes and visits are counted by GoatCounter: see them at https://manideepjakka.goatcounter.com, where a like on No. 45 shows as `like-45`. `count.js` is a copy of GoatCounter's script.
 
 Every photo has its own address, such as `#no-45`: open it and press Share to send it.
 
