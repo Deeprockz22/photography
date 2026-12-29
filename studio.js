@@ -172,6 +172,56 @@ async function prepare(chosen) {
   return {files, facts: {id, file: files[0].path, thumbs, width, height}};
 }
 
+/* Draft. An unpublished photo and its words stay on this device, so a reload or a phone dropping the tab loses nothing.
+   The words go in localStorage and the pictures, too big for it, in IndexedDB. */
+const DRAFT = 'glimmer-studio-draft';
+let looked = false; // whether a saved photo has been looked for in this visit
+function box(mode, use) {
+  return new Promise((done, fail) => {
+    const opening = indexedDB.open('glimmer-studio', 1);
+    opening.onupgradeneeded = () => opening.result.createObjectStore('draft');
+    opening.onerror = () => fail(opening.error);
+    opening.onsuccess = () => {
+      const db = opening.result;
+      const deal = db.transaction('draft', mode);
+      const asked = use(deal.objectStore('draft'));
+      deal.oncomplete = () => { db.close(); done(asked.result); };
+      deal.onabort = () => { db.close(); fail(deal.error); };
+    };
+  });
+}
+function keepWords() {
+  if (editing) return; // edits to a published photo are not drafts
+  const words = fields();
+  try {
+    if (words.title || words.words || words.alt || words.series) localStorage.setItem(DRAFT, JSON.stringify(words));
+    else localStorage.removeItem(DRAFT);
+  } catch { /* storage is off */ }
+}
+// Puts the form back to a blank new photo, or to the words waiting for one.
+function freshWords() {
+  write.reset();
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(DRAFT)); } catch { /* storage is off or the draft is unreadable */ }
+  for (const name of NAMES) write[name].value = saved?.[name] || '';
+  write.date.value ||= today();
+}
+function forgetDraft() {
+  try { localStorage.removeItem(DRAFT); } catch { /* storage is off */ }
+  box('readwrite', (store) => store.delete('photo')).catch(() => {});
+}
+async function restore() {
+  if (looked) return;
+  looked = true;
+  const saved = await box('readonly', (store) => store.get('photo')).catch(() => null);
+  if (!saved || picked) return;
+  if (photos.some(({id}) => id === saved.facts.id)) { forgetDraft(); freshWords(); show(); return; } // it did get published
+  picked = saved;
+  views.set(saved.facts.id, URL.createObjectURL(saved.files[0].blob));
+  show();
+  if (!editing) say('Your unpublished photo is still here.');
+}
+
 /* Screen */
 const NAMES = ['title', 'words', 'series', 'date', 'alt'];
 const fields = () => {
@@ -184,7 +234,10 @@ function show() {
   preview.replaceChildren();
   $('.drop').hidden = Boolean(photo);
   write.querySelector('.swap').hidden = !picked || Boolean(editing);
-  write.querySelector('.cancel').hidden = !editing;
+  const cancel = write.querySelector('.cancel');
+  cancel.hidden = !editing && !picked;
+  cancel.textContent = editing ? 'Cancel' : 'Discard';
+  delete cancel.dataset.sure;
   go.textContent = editing ? 'Save changes' : 'Publish';
   const old = Boolean(photo?.original);
   $('.titled').hidden = old && !photo.poem;
@@ -245,9 +298,10 @@ function screen() {
   desk.hidden = !key;
   $('.leave').hidden = !key;
   if (!key) return;
-  if (!write.date.value) write.date.value = today();
+  if (!editing && !NAMES.some((name) => name !== 'date' && write[name].value)) freshWords();
   show();
   mine();
+  restore();
 }
 
 function begin(photo) {
@@ -259,21 +313,32 @@ function begin(photo) {
   (photo.original && !photo.poem ? write.words : write.title).focus({preventScroll: true});
 }
 
+// Leaves an edit, going back to any unpublished photo, or throws that photo away.
 function clear() {
   if (editing) editing = null;
-  else picked = null;
-  write.reset();
-  write.date.value = today();
+  else {
+    picked = null;
+    forgetDraft();
+  }
+  freshWords();
   show();
 }
+
+// After a save: an edit is over, and anything waiting to be published stays.
+const leaveEdit = () => { if (editing) clear(); };
 
 async function pick(chosen) {
   if (!chosen || busy) return;
   if (chosen.size > 60e6) { say('That file is over 60 MB. Try a smaller one.', true); return; }
-  editing = null;
+  if (editing) {
+    editing = null;
+    freshWords();
+  }
   say('Getting your photo ready…');
   try {
     picked = await prepare(chosen);
+    box('readwrite', (store) => store.put(picked, 'photo')).catch(() => {}); // no room or private browsing: kept until the page closes
+    keepWords();
     say('');
     show();
   } catch (error) {
@@ -320,7 +385,12 @@ function publish() {
     const others = list.filter((item) => item.id !== id);
     return [{...photo, no: nextNumber(others)}, ...numbered(others)];
   }),
-    clear, (found) => found.some((item) => item.id === id));
+    () => {
+      picked = null;
+      forgetDraft();
+      if (!editing) freshWords();
+      show();
+    }, (found) => found.some((item) => item.id === id));
 }
 
 function updateOriginal() {
@@ -330,14 +400,14 @@ function updateOriginal() {
   run('Saving…', () => save(`Edit photo No. ${no}`, [], (list) => {
     const {[no]: before, ...others} = list;
     return now ? {...others, [no]: now} : others;
-  }, 'edits.json'), clear, (found) => JSON.stringify(found[no]) === JSON.stringify(now || undefined), 'edits.json');
+  }, 'edits.json'), leaveEdit, (found) => JSON.stringify(found[no]) === JSON.stringify(now || undefined), 'edits.json');
 }
 
 function update() {
   const {id} = editing;
   const changes = fields();
   run('Saving…', () => save(`Edit photo: ${label(changes)}`, [], (list) => list.map((item) => (item.id === id ? {...item, ...changes} : item))),
-    clear, (found) => found.some((item) => item.id === id && Object.keys(changes).every((name) => item[name] === changes[name])));
+    leaveEdit, (found) => found.some((item) => item.id === id && Object.keys(changes).every((name) => item[name] === changes[name])));
 }
 
 function take(photo) {
@@ -371,11 +441,33 @@ write.addEventListener('submit', (event) => {
   else if (picked) publish();
   else say('Choose a photo first.', true);
 });
-write.addEventListener('input', show);
+write.addEventListener('input', () => { keepWords(); show(); });
 file.addEventListener('change', () => pick(file.files[0]));
 write.querySelector('.swap').addEventListener('click', () => file.click());
-write.querySelector('.cancel').addEventListener('click', clear);
-$('.leave').addEventListener('click', () => { forget(); buttons(true); screen(); say('Disconnected. The key is gone from this browser.'); });
+write.querySelector('.cancel').addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  if (busy) return;
+  if (!editing && !button.dataset.sure) { // throwing a photo and its words away asks twice
+    button.dataset.sure = 1;
+    button.textContent = 'Yes, discard it';
+    button.onblur = () => { if (!busy) show(); };
+    return;
+  }
+  button.onblur = null;
+  say('');
+  clear();
+});
+$('.leave').addEventListener('click', () => {
+  forget();
+  forgetDraft();
+  picked = null;
+  editing = null;
+  looked = false;
+  write.reset();
+  buttons(true);
+  screen();
+  say('Disconnected. The key is gone from this browser.');
+});
 $('.shut').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
   wanted = null;
