@@ -10,6 +10,8 @@ The three newest photos open the page under Latest. When a fourth arrives, the o
 
 Every photo has its own address, such as `#no-45`: open it and press Share to send it.
 
+A new photo and its words are saved on your device until you publish or discard them, so closing the page loses nothing.
+
 To change the words of any photo, or move it to another series, open it on the page and press Edit. The button only shows on a device that has been connected to the studio.
 
 - `photos.json` lists the added photos, newest first. `uploads/` holds the files.
