@@ -26,6 +26,11 @@ function make(tag, props = {}, ...children) {
 function picture(photo, sizes) {
   const view = views.get(photo.id);
   const img = make('img', {alt: photo.alt || photo.title || '', width: photo.width, height: photo.height, loading: 'lazy', decoding: 'async'});
+  // If a small copy is missing, show the photo itself rather than a broken picture.
+  img.addEventListener('error', () => {
+    img.removeAttribute('srcset');
+    img.src = photo.file;
+  }, {once: true});
   if (photo.thumbs.length && !view) {
     img.sizes = sizes;
     img.srcset = photo.thumbs.map(({src, w}) => `${src} ${w}w`).join(', ');
