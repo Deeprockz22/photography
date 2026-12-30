@@ -136,6 +136,8 @@ html:not(.js) .series .more{display:none}
 .frame figcaption{font:400 16px/1.5 var(--text);margin-top:18px;text-wrap:balance}
 figcaption small{display:block;font:400 14px/1.5 var(--sans);margin-top:4px}
 .frame figcaption::before{content:"No. " attr(data-no);display:block;font:400 14px/1.5 var(--sans);color:var(--gold);margin-bottom:3px}
+/* A note beside the number says the photo has a song: open it for the code. The second line reads it out properly where the browser can. */
+.frame figcaption:has(.code)::before{content:"No. " attr(data-no) "  ♪";white-space:pre;content:"No. " attr(data-no) "  ♪" / "No. " attr(data-no) ", with a song"}
 
 /* Dark sign-off in the open sky; narrow screens crop to the hut and flagpole.
    The photo rises out of the white page and deepens to near black at the bottom. */
