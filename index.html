@@ -67,9 +67,15 @@ time{color:var(--soft)}
 .head{text-align:center;border-top:1px solid var(--line);padding-block:clamp(48px,7vw,104px) clamp(36px,5vw,72px)}
 .head h2{font-size:clamp(44px,6vw,84px)}
 .head p{margin-top:12px;color:var(--soft)}
-.contents{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(18px,2.6vw,40px);max-width:60em;margin:auto}
-.contents a{display:inline-flex;align-items:center;min-height:44px;font:400 clamp(20px,1.9vw,27px)/1.2 var(--display);text-decoration:none}
-.contents a:hover{text-decoration:underline}
+/* The series bar stays with you through the gallery: one line, swiped sideways where it doesn't fit. */
+.contents{--bar:#fff;position:sticky;top:0;z-index:3;display:flex;gap:0 clamp(18px,2.6vw,40px);max-width:60em;margin:auto;padding:5px 4px;overflow-x:auto;scrollbar-width:none;background:var(--bar);box-shadow:0 0 0 100vmax var(--bar);clip-path:inset(0 -100vmax)}
+.contents::-webkit-scrollbar{display:none}
+.contents.night{--bar:#000;color:#fff}
+.bar-up .melt{top:54px} /* the blur starts under the bar, not behind it */
+.contents a{flex:none;display:inline-flex;align-items:center;min-height:44px;font:400 clamp(20px,1.9vw,27px)/1.2 var(--display);white-space:nowrap;text-decoration:none}
+.contents a:first-child{margin-left:auto}
+.contents a:last-child{margin-right:auto}
+.contents a:hover,.contents a[aria-current]{text-decoration:underline}
 /* A series opens with its poem and six photos; the button shows the rest. Rows that aren't full stay centred. */
 .series{padding-top:clamp(72px,9vw,150px)}
 .series header{text-align:center;margin-bottom:clamp(32px,4vw,60px)}
@@ -83,7 +89,7 @@ time{color:var(--soft)}
 .gallery>.frame:not(.pair)>figcaption{grid-area:2/1/3/-1;margin-top:4px}
 .gallery>.frame:not(.pair)>figcaption::before{height:44px;line-height:44px;margin:0}
 .gallery>.frame:not(.pair)>.like{grid-area:2/2;align-self:start;margin:4px -11px 0 0}
-, edge to edge. */
+/* After dark is a black room, edge to edge. */
 #after-dark{--soft:var(--on-black);--gold:#b8955c;margin-top:clamp(72px,9vw,150px);padding-bottom:clamp(72px,9vw,150px);background:#000;color:#fff;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
 /* The wall: photos keep their own shape and sit in rows that fill the width. The script below sets each --w. */
 .gallery.wall{--gap:clamp(12px,1.8vw,28px);row-gap:clamp(36px,4vw,64px);align-items:flex-start}
@@ -751,6 +757,33 @@ for (const wall of document.querySelectorAll('.gallery')) {
   let last = wall.clientWidth;
   new ResizeObserver(() => { if (wall.clientWidth !== last) { last = wall.clientWidth; lay(); } }).observe(wall);
   new MutationObserver(lay).observe(wall.closest('.series'), {childList: true, subtree: true, attributeFilter: ['class']});
+}
+</script>
+<script>
+// The series bar underlines the series you're in, and turns black over After dark.
+{
+  const bar = document.querySelector('.contents');
+  const links = [...bar.querySelectorAll('a')];
+  let here, waiting;
+  const mark = () => {
+    waiting = false;
+    const box = bar.getBoundingClientRect();
+    const stuck = box.top < 1;
+    document.documentElement.classList.toggle('bar-up', stuck && box.top > -1);
+    let now;
+    for (const link of links) if (stuck && document.querySelector(link.hash).getBoundingClientRect().top < innerHeight * 0.35) now = link;
+    const dark = document.querySelector('#after-dark').getBoundingClientRect();
+    bar.classList.toggle('night', stuck && dark.top < box.height / 2 && dark.bottom > box.height / 2);
+    if (now === here) return;
+    here?.removeAttribute('aria-current');
+    here = now;
+    here?.setAttribute('aria-current', 'location');
+    if (here) bar.scrollTo({left: here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2});
+  };
+  const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', soon, {passive: true});
+  addEventListener('resize', soon);
+  mark();
 }
 </script>
 </body></html>
