@@ -1,6 +1,6 @@
 // The studio: add, edit and remove photos from the page, and change the words of the original ones. Every change is one commit to GitHub, made with the owner's own key.
 // The key stays in this browser and is sent only to api.github.com. Without a valid key nothing here can change the site.
-import {KEY, buttons, changed, connected, edit, entry, frame, isOriginal, nextNumber, numbered, original, photos, render, reword, series, views} from './latest.js';
+import {KEY, buttons, changed, connected, edit, entry, frame, isOriginal, nextNumber, numbered, original, photos, render, reword, series, spotify, views} from './latest.js';
 
 const OWNER = 'Deeprockz22';
 const REPO = 'photography';
@@ -39,6 +39,7 @@ dialog.innerHTML = `
 <label class="titled">Title<input name="title" maxlength="80" autocomplete="off"></label>
 <label><span class="about">Description</span><small class="hint" hidden></small><textarea name="words" rows="6" maxlength="2000" required></textarea></label>
 <label>Series<small class="when-new">Where it lives in the gallery once newer photos take its place at the top.</small><select name="series" required></select></label>
+<label>Spotify song<small>In Spotify: Share, then Copy link. Its code shows with the photo. Optional.</small><input name="song" maxlength="200" autocomplete="off" inputmode="url" placeholder="https://open.spotify.com/track/…"></label>
 <label class="dated">Date<input name="date" type="date" required></label>
 <label>What’s in the photo<small>For visitors who can’t see it. Optional.</small><input name="alt" maxlength="200" autocomplete="off"></label>
 <div class="acts"><button class="go">Publish</button><button type="button" class="cancel" hidden>Cancel</button></div>
@@ -194,7 +195,7 @@ function keepWords() {
   if (editing) return; // edits to a published photo are not drafts
   const words = fields();
   try {
-    if (words.title || words.words || words.alt || words.series) localStorage.setItem(DRAFT, JSON.stringify(words));
+    if (words.title || words.words || words.alt || words.series || words.song) localStorage.setItem(DRAFT, JSON.stringify(words));
     else localStorage.removeItem(DRAFT);
   } catch { /* storage is off */ }
 }
@@ -223,7 +224,7 @@ async function restore() {
 }
 
 /* Screen */
-const NAMES = ['title', 'words', 'series', 'date', 'alt'];
+const NAMES = ['title', 'words', 'series', 'date', 'alt', 'song'];
 const fields = () => {
   const data = new FormData(write);
   return Object.fromEntries(NAMES.map((name) => [name, (data.get(name) ?? '').trim()]));
@@ -398,8 +399,8 @@ function publish() {
 
 function updateOriginal() {
   const {no, poem} = editing;
-  const {title, words, series: place, alt} = fields();
-  const now = changed(no, {...(poem && {title}), words: words.replace(/[ \t]+$/gm, ''), series: place, alt});
+  const {title, words, series: place, alt, song} = fields();
+  const now = changed(no, {...(poem && {title}), words: words.replace(/[ \t]+$/gm, ''), series: place, alt, song});
   run('Saving…', () => save(`Edit photo No. ${no}`, [], (list) => {
     const {[no]: before, ...others} = list;
     return now ? {...others, [no]: now} : others;
@@ -439,6 +440,9 @@ connect.addEventListener('submit', async (event) => {
 });
 write.addEventListener('submit', (event) => {
   event.preventDefault();
+  const song = write.song.value.trim();
+  if (song && !spotify(song)) return say('That isn’t a Spotify song link. In Spotify, choose Share, then Copy link.', true);
+  if (song) write.song.value = `https://open.spotify.com/track/${spotify(song)}`;
   if (editing?.original) updateOriginal();
   else if (editing) update();
   else if (picked) publish();
