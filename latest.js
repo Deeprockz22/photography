@@ -48,6 +48,13 @@ function told(photo) {
   return words;
 }
 
+// What a photo's likes are counted under. A number can come round again after a photo is removed, so photos added
+// from 30 December 2026 carry part of their id too. Earlier ones keep the plain number, and the likes they have.
+function tally({id, no}) {
+  const [, added, mark] = /^(\d{8})-(\w+)$/.exec(id) || [];
+  return added >= '20261230' ? `${no}-${mark}` : String(no);
+}
+
 // How a photo looks while it is new, at the top of the page.
 export function entry(photo) {
   const ratio = photo.width / photo.height;
@@ -55,6 +62,7 @@ export function entry(photo) {
   const figure = make('figure', {className: ratio > 1.5 ? 'note broad' : 'note'}, picture(photo, sizes),
     make('figcaption', {}, make('span', {className: 'no', textContent: `No. ${photo.no}`}), told(photo)));
   figure.lastChild.dataset.no = photo.no;
+  figure.lastChild.dataset.like = tally(photo);
   figure.style.setProperty('--ratio', ratio);
   return figure;
 }
@@ -66,6 +74,7 @@ export function frame(photo) {
   const figure = make('figure', {className: 'frame added'}, picture(photo, '(max-width:760px) 44vw, (max-width:1440px) 28vw, 400px'),
     make('figcaption', {}, photo.title || photo.words.split('\n')[0], words));
   figure.lastChild.dataset.no = photo.no;
+  figure.lastChild.dataset.like = tally(photo);
   return figure;
 }
 
