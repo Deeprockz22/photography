@@ -492,7 +492,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     viewer.scrollTop = 0;
     const place = link.closest('.series')?.querySelector('h3').textContent || 'Latest';
     viewer.dataset.no = link.nextElementSibling.dataset.no;
-    viewer.classList.toggle('dark', Boolean(link.closest('#after-dark')));
+    viewer.classList.toggle('dark', Boolean(link.closest('#after-dark, [data-series="after-dark"]')));
     index.textContent = `No. ${viewer.dataset.no}, ${place}`;
     said('Share');
     const like = viewer.querySelector('.like');
@@ -731,7 +731,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 })();
 </script>
 <!-- A new v makes browsers fetch these files again instead of using saved copies. Change it whenever latest.js, studio.js or studio.css changes. -->
-<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=79b33708","./studio.js":"./studio.js?v=79b33708"}}</script>
+<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=20cf59fa","./studio.js":"./studio.js?v=20cf59fa"}}</script>
 <script type="module">import './latest.js';</script>
 <script data-goatcounter="https://manideepjakka.goatcounter.com/count" async src="count.js"></script><script>
 // The gallery wall. Each run of small photos between the full-width ones is cut into rows of nearly equal height.
