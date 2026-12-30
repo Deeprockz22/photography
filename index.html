@@ -103,6 +103,10 @@ time{color:var(--soft)}
 .roll button::after{margin:1px 0 4px}
 .roll img{width:100%;aspect-ratio:1;object-fit:contain;background:#000}
 .roll button:hover img{opacity:.8}
+/* Music: off until asked for. */
+.music{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:4;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;border:1px solid #fff;box-shadow:0 0 0 1px #000;font:400 22px/1 var(--sans);cursor:pointer}
+.music[aria-pressed="true"]{background:#fff;color:#000}
+@media print{.music{display:none}}
 /* Darkroom: a photo waits in black and white and develops into colour once it is well on screen. */
 .darkroom :is(.latest,#gallery) :is(.photo,.cover) img{transition:filter 1.8s ease .15s,opacity .25s}
 .darkroom :is(.latest,#gallery) :is(.photo,.cover) img:not(.developed){filter:grayscale(1)}
@@ -890,6 +894,26 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     sheet.scrollTop = 0;
   });
   shut.addEventListener('click', () => sheet.close());
+}
+</script>
+<script>
+// Sitar and tabla. music.mp3 is only fetched once someone presses the button; tools/make_music.py composes it.
+{
+  const button = Object.assign(document.createElement('button'), {type: 'button', className: 'music', textContent: '♪'});
+  const song = Object.assign(new Audio(), {loop: true, preload: 'none'});
+  const paint = () => {
+    button.setAttribute('aria-pressed', String(!song.paused));
+    button.title = song.paused ? 'Play sitar and tabla music' : 'Pause the music';
+    button.setAttribute('aria-label', button.title);
+  };
+  button.addEventListener('click', () => {
+    if (!song.paused) return song.pause();
+    if (!song.src) song.src = 'music.mp3';
+    song.play().catch(() => song.removeAttribute('src'));
+  });
+  for (const change of ['play', 'pause']) song.addEventListener(change, paint);
+  paint();
+  document.body.append(button);
 }
 </script>
 </body></html>

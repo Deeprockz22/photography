@@ -27,3 +27,5 @@ To change the words of any photo, or move it to another series, open it on the p
 `make_thumbs.py` makes the small versions of the original `gallery-NNN.jpg` photos.
 
 Each series opens with a cover picture, `thumbs/cover-<series>-1000.webp` and `-2000.webp`. Replace those two files to change it.
+
+The music button plays `music.mp3`, an original sitar and tabla loop made by `python3 tools/make_music.py`. To use your own recording, replace that file.
