@@ -107,6 +107,7 @@ time{color:var(--soft)}
 /* A photo's song, as a Spotify Code. It is left off the small frames; the large view shows it. */
 .code{display:block;width:min(220px,100%);margin:16px auto 0;line-height:0}
 .rhyme .code{margin-inline:0}
+.code.plain{width:max-content;color:inherit;font:400 15px/44px var(--sans)}
 .code img,.viewer figure .code img{width:100%;height:auto;aspect-ratio:4;padding:0;background:none}
 .viewer.dark .code img,#after-dark .code img,.night .code img{filter:invert(1)}
 .gallery .frame:not(.pair) .code{display:none}
@@ -781,7 +782,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 })();
 </script>
 <!-- A new v makes browsers fetch these files again instead of using saved copies. Change it whenever latest.js, studio.js or studio.css changes. -->
-<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=6f74b9cd","./studio.js":"./studio.js?v=6f74b9cd"}}</script>
+<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=0e546431","./studio.js":"./studio.js?v=0e546431"}}</script>
 <script type="module">import './latest.js';</script>
 <script data-goatcounter="https://manideepjakka.goatcounter.com/count" async src="count.js"></script><script>
 // The gallery wall. Each run of small photos between the full-width ones is cut into rows of nearly equal height.
