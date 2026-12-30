@@ -64,6 +64,7 @@ export function entry(photo) {
   figure.lastChild.dataset.no = photo.no;
   figure.lastChild.dataset.like = tally(photo);
   figure.style.setProperty('--ratio', ratio);
+  figure.dataset.series = photo.series || '';
   return figure;
 }
 
