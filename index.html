@@ -77,6 +77,8 @@ time{color:var(--soft)}
 .series header p{margin-top:8px;color:var(--soft)}
 .gallery{--per:3;--gap:clamp(14px,3.4vw,56px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(40px,5.5vw,88px) var(--gap)}
 .js .series:not(.all) .rest{display:none}
+/* After dark is a black room, edge to edge. */
+#after-dark{--soft:var(--on-black);--gold:#b8955c;margin-top:clamp(72px,9vw,150px);padding-bottom:clamp(72px,9vw,150px);background:#000;color:#fff;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
 /* The wall: photos keep their own shape and sit in rows that fill the width. The script below sets each --w. */
 .gallery.wall{--gap:clamp(12px,1.8vw,28px);row-gap:clamp(36px,4vw,64px);align-items:flex-start}
 .wall>.frame:not(.wide,.pair){width:var(--w)}
