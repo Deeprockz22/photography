@@ -250,19 +250,22 @@ function show() {
   if (!photo) return;
   if (old) {
     const draft = {...photo, ...fields()};
-    if (draft.words) look(series.find(({id}) => id === draft.series)?.name || 'Choose a series', reword(photo.figure.cloneNode(true), draft));
+    if (draft.words) look(series.find(({id}) => id === draft.series)?.name || 'Choose a series', reword(photo.figure.cloneNode(true), draft), draft.series);
     return;
   }
   const draft = {no: nextNumber(), ...photo, ...fields()};
   const place = series.find(({id}) => id === draft.series)?.name;
   look('At the top of the page', entry(draft));
-  look(place ? `Later, in ${place}` : 'Later, in its series', frame(draft));
+  look(place ? `Later, in ${place}` : 'Later, in its series', frame(draft), draft.series);
 }
 
-function look(name, figure) {
+// With a series it is shown as its gallery shows it: the same captions, and on black for After dark.
+function look(name, figure, series) {
   figure.classList.remove('rest');
+  figure.querySelector('.like')?.remove(); // a preview is not something to like
   figure.querySelector('a').removeAttribute('href');
-  preview.append(Object.assign(document.createElement('h3'), {className: 'when', textContent: name}), Object.assign(document.createElement('div'), {className: 'as'}));
+  preview.append(Object.assign(document.createElement('h3'), {className: 'when', textContent: name}), Object.assign(document.createElement('div'), {className: figure.matches('.frame') ? 'as gallery' : 'as'}));
+  preview.lastChild.classList.toggle('night', series === 'after-dark');
   preview.lastChild.append(figure);
 }
 
