@@ -27,3 +27,5 @@ To change the words of any photo, or move it to another series, open it on the p
 `make_thumbs.py` makes the small versions of the original `gallery-NNN.jpg` photos.
 
 Each series opens with a cover picture, `thumbs/cover-<series>-1000.webp` and `-2000.webp`. Replace those two files to change it.
+
+In the studio a photo can be given a Spotify song link; its Spotify Code (an image loaded from Spotify) then shows with the photo and opens the song.

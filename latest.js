@@ -39,12 +39,24 @@ function picture(photo, sizes) {
   return make('a', {className: 'photo', href: view || photo.file}, img);
 }
 
+// A song link or URI, as Spotify's Share gives it. Only the id is ever used, so nothing else in it can end up on the page.
+export const spotify = (text) => /^(?:https:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?track\/|spotify:track:)([A-Za-z0-9]{22})(?![A-Za-z0-9])/.exec(text || '')?.[1];
+
+// The song's Spotify Code: scan it with the Spotify app, or tap it.
+function code(song) {
+  const id = spotify(song);
+  if (!id) return null;
+  const img = make('img', {src: `https://scannables.scdn.co/uri/plain/svg/ffffff/black/640/spotify:track:${id}`, alt: 'Spotify code: open this photo’s song', width: 640, height: 160, loading: 'lazy'});
+  return make('a', {className: 'code', href: `https://open.spotify.com/track/${id}`, target: '_blank', rel: 'noopener'}, img);
+}
+
 // Words are only ever added as text, never as markup.
 function told(photo) {
   const words = make('div', {className: 'rhyme'});
   if (photo.title) words.append(make('h3', {textContent: photo.title}));
   if (photo.words) words.append(make('p', {textContent: photo.words}));
   if (photo.date) words.append(make('time', {dateTime: photo.date, textContent: day.format(new Date(photo.date))}));
+  if (spotify(photo.song)) words.append(code(photo.song));
   return words;
 }
 
@@ -86,7 +98,7 @@ for (const {id, node} of series) {
     const caption = figure.querySelector('figcaption');
     const poem = caption.querySelector('.rhyme');
     const words = poem ? Array.from(poem.querySelectorAll('span'), (line) => line.textContent) : Array.from(caption.childNodes, (line) => line.textContent);
-    originals.set(caption.dataset.no, {figure, poem: Boolean(poem), title: poem ? poem.querySelector('h3').textContent : '', words: words.join('\n'), series: id, alt: figure.querySelector('img').alt});
+    originals.set(caption.dataset.no, {figure, poem: Boolean(poem), title: poem ? poem.querySelector('h3').textContent : '', words: words.join('\n'), song: '', series: id, alt: figure.querySelector('img').alt});
   }
 }
 const now = (no) => ({...originals.get(no), ...edits[no]});
@@ -100,7 +112,7 @@ export function changed(no, values) {
   return entries.length ? Object.fromEntries(entries) : null;
 }
 
-export function reword(figure, {poem, title, words, alt}) {
+export function reword(figure, {poem, title, words, alt, song}) {
   figure.querySelector('img').alt = alt;
   const caption = figure.querySelector('figcaption');
   const lines = words.split('\n');
@@ -113,6 +125,8 @@ export function reword(figure, {poem, title, words, alt}) {
     const [first, ...rest] = lines.filter(Boolean);
     caption.replaceChildren(first, ...rest.map((line) => make('small', {textContent: line})));
   }
+  caption.querySelector('.code')?.remove();
+  if (spotify(song)) (poem ? caption.querySelector('.rhyme') : caption).append(code(song));
   return figure;
 }
 
