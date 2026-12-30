@@ -204,6 +204,16 @@ footer p{text-wrap:balance}
 .has-rhyme .rhyme h3{font-size:clamp(34px,3.4vw,52px);margin-bottom:18px}
 .has-rhyme .rhyme p{font-size:clamp(17px,1.4vw,20px);line-height:1.8}
 .viewer figcaption{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:14px auto 0;padding-inline:8px;max-width:760px;font:400 17px/1.4 var(--text);text-align:center}
+/* With a mouse, the arrows stand at the two edges of the screen, level with the photo. */
+@media(hover:hover) and (min-width:761px){
+  .viewer :is(.prev,.next){position:fixed;top:50%;translate:0 -50%;width:56px;height:112px;padding:0;font-size:30px}
+  .viewer .prev{left:8px}
+  .viewer .next{right:8px}
+  .viewer-caption{grid-column:2}
+  .viewer img{padding-inline:72px}
+  .viewer.has-rhyme img{padding-right:16px}
+  .viewer.has-rhyme .rhyme{padding-right:max(var(--gutter),72px)}
+}
 
 /* Likes: a heart under each picture; under the words where they sit to its right. */
 .like{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;min-width:44px;height:44px;margin:2px auto 0;padding:0 11px;background:none;border:0;color:inherit;cursor:pointer}
