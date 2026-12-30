@@ -200,7 +200,7 @@ Promise.all([read('photos.json', []), read('edits.json', {})]).then(([found, cha
   if (target) for (const wait of [0, 400, 1200]) setTimeout(() => { if (!moved) target.scrollIntoView({behavior: 'instant'}); }, wait);
 }).catch(() => {}).finally(() => dispatchEvent(new Event('photos-ready'))); // uploads and edited words are in
 
-// The owner's studio loads only when asked for: #studio in the address, a double tap on the signature,
+// The owner's studio loads only when asked for: #studio in the address (the Studio link at the top),
 // or the "Add a photo" button that appears on a device that has been connected.
 const studio = () => import('./studio.js').then((m) => m.open());
 const add = document.querySelector('.add');
@@ -210,11 +210,6 @@ change.addEventListener('click', () => {
   const {no} = viewer.dataset;
   viewer.close();
   import('./studio.js').then((m) => m.open(no));
-});
-let tapped = 0;
-document.querySelector('.signature').addEventListener('click', (event) => {
-  if (event.timeStamp - tapped < 500) studio();
-  tapped = event.timeStamp;
 });
 add.addEventListener('click', studio);
 const asked = () => { if (location.hash === '#studio') studio(); };
