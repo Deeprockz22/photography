@@ -448,7 +448,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     index.textContent = `No. ${viewer.dataset.no}, ${place}`;
     said('Share');
     const like = viewer.querySelector('.like');
-    like.dataset.like = viewer.dataset.no;
+    like.dataset.like = link.nextElementSibling.dataset.like || viewer.dataset.no;
     dispatchEvent(new CustomEvent('paint-like', {detail: like}));
     if (viewer.open) history.replaceState(history.state, '', `#no-${viewer.dataset.no}`);
   }
@@ -659,7 +659,9 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
   // Every picture in the gallery and under Latest gets one, including those added later.
   function fill() {
     for (const figure of document.querySelectorAll('.latest figure, #gallery figure')) {
-      if (!figure.querySelector(':scope > .like')) figure.append(heart(figure.querySelector('figcaption').dataset.no));
+      if (figure.querySelector(':scope > .like')) continue;
+      const {like, no} = figure.querySelector('figcaption').dataset;
+      figure.append(heart(like || no));
     }
   }
   fill();
@@ -671,7 +673,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     const id = button?.dataset.like;
     if (!id || liked.has(id) || !window.goatcounter?.count) return;
     const subject = button.closest('figure, article').querySelector('img').alt;
-    window.goatcounter.count({path: `like-${id}`, title: `Like, ${/^\d+$/.test(id) ? `No. ${id}` : id}: ${subject}`, event: true});
+    window.goatcounter.count({path: `like-${id}`, title: `Like, ${/^\d/.test(id) ? `No. ${parseInt(id, 10)}` : id}: ${subject}`, event: true});
     liked.add(id);
     try { localStorage.setItem(LIKES, JSON.stringify([...liked])); } catch { /* remembered until the page closes */ }
     if (counts.has(id)) counts.set(id, counts.get(id) + 1);
@@ -681,6 +683,6 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 })();
 </script>
 <!-- A new v makes browsers fetch these files again instead of using saved copies. Change it whenever latest.js, studio.js or studio.css changes. -->
-<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=ab8aebe2","./studio.js":"./studio.js?v=ab8aebe2"}}</script>
+<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=59df57a5","./studio.js":"./studio.js?v=59df57a5"}}</script>
 <script type="module">import './latest.js';</script>
 <script data-goatcounter="https://manideepjakka.goatcounter.com/count" async src="count.js"></script></body></html>
