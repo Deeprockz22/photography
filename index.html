@@ -89,6 +89,20 @@ time{color:var(--soft)}
 .gallery>.frame:not(.pair)>figcaption{grid-area:2/1/3/-1;margin-top:4px}
 .gallery>.frame:not(.pair)>figcaption::before{height:44px;line-height:44px;margin:0}
 .gallery>.frame:not(.pair)>.like{grid-area:2/2;align-self:start;margin:4px -11px 0 0}
+/* Contact sheet: every photo at once on black, in strips like a roll of film. */
+.sheet-open{margin-top:18px;min-height:44px;padding:0 20px;background:#000;color:#fff;border:1px solid #000;font:inherit;cursor:pointer}
+.sheet-open:hover{background:#fff;color:#000}
+.sheet{border:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;background:#000;color:#fff;overflow:hidden auto;overscroll-behavior:contain}
+.sheet::backdrop{background:#000}
+.sheet header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px var(--gutter);background:#000}
+.sheet h2{font:400 clamp(22px,2.4vw,32px)/1.2 var(--display)}
+.sheet header button{min-width:44px;min-height:44px;margin-right:-12px;padding:6px 12px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(112px,28vw),1fr));row-gap:10px;padding:8px var(--gutter) 48px}
+.roll button{display:grid;gap:4px;padding:0 3px;background:#111;border:0;color:#b8955c;font:400 12px/1 var(--sans);cursor:pointer}
+.roll button::before,.roll button::after{content:"";height:7px;margin:4px 0 1px;background:repeating-linear-gradient(90deg,transparent 0 4px,#4a4a4a 4px 10px,transparent 10px 14px) center}
+.roll button::after{margin:1px 0 4px}
+.roll img{width:100%;aspect-ratio:1;object-fit:contain;background:#000}
+.roll button:hover img{opacity:.8}
 /* Darkroom: a photo waits in black and white and develops into colour once it is well on screen. */
 .darkroom :is(.latest,#gallery) :is(.photo,.cover) img{transition:filter 1.8s ease .15s,opacity .25s}
 .darkroom :is(.latest,#gallery) :is(.photo,.cover) img:not(.developed){filter:grayscale(1)}
@@ -806,6 +820,35 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   dip();
   for (const place of document.querySelectorAll('.latest, #gallery')) new MutationObserver(dip).observe(place, {childList: true, subtree: true});
   addEventListener('beforeprint', () => document.documentElement.classList.remove('darkroom'));
+}
+</script>
+<script>
+// The contact sheet. A frame opens in the large view on top of it, so closing that brings you back to the sheet.
+{
+  const make = (tag, props, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
+  const title = make('h2', {id: 'sheet-title'});
+  const shut = make('button', {type: 'button', textContent: 'Close'});
+  const roll = make('div', {className: 'roll'});
+  const sheet = make('dialog', {className: 'sheet'}, make('header', {}, title, shut), roll);
+  sheet.setAttribute('aria-labelledby', 'sheet-title');
+  const open = make('button', {type: 'button', className: 'sheet-open', textContent: 'Contact sheet'});
+  document.querySelector('#gallery .head').append(open);
+  document.body.append(sheet);
+  open.addEventListener('click', () => {
+    const number = (link) => Number(link.nextElementSibling.dataset.no);
+    const links = [...document.querySelectorAll('.latest .photo, #gallery .photo')].sort((a, b) => number(a) - number(b));
+    title.textContent = `Contact sheet, ${links.length} photographs`;
+    roll.replaceChildren(...links.map((link) => {
+      const img = link.querySelector('img');
+      const small = img.getAttribute('srcset')?.split(',')[0].trim().split(' ')[0] || img.getAttribute('src');
+      const frame = make('button', {type: 'button'}, make('img', {src: small, alt: img.alt, loading: 'lazy', decoding: 'async'}), make('span', {textContent: number(link)}));
+      frame.addEventListener('click', () => link.click());
+      return frame;
+    }));
+    sheet.showModal();
+    sheet.scrollTop = 0;
+  });
+  shut.addEventListener('click', () => sheet.close());
 }
 </script>
 </body></html>
