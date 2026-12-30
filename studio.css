@@ -37,6 +37,10 @@
 .preview .note h3{font-size:clamp(26px,2.6vw,38px)!important}
 .preview .frame{width:min(220px,60%)}
 .preview .wide,.preview .pair{width:100%}
+.preview .gallery{justify-content:flex-start}
+.preview .frame:not(.pair) .photo{aspect-ratio:auto;grid-template-rows:auto}
+.preview .frame:not(.pair) img{height:auto}
+.preview .night{--soft:var(--on-black);--gold:#b8955c;background:#000;color:#fff;padding:18px}
 .tip{grid-column:1/-1;color:var(--soft)}
 .write>label:first-of-type{margin-top:0}
 .acts{display:flex;gap:8px;margin-top:28px}
