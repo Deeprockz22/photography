@@ -50,6 +50,13 @@ function code(song) {
   return make('a', {className: 'code', href: `https://open.spotify.com/track/${id}`, target: '_blank', rel: 'noopener'}, img);
 }
 
+// The image comes from an address Spotify doesn't promise to keep. If it ever fails, the link stays, in words.
+addEventListener('error', ({target}) => {
+  if (!target.matches?.('.code img')) return;
+  target.parentNode.classList.add('plain');
+  target.replaceWith('Listen on Spotify');
+}, true);
+
 // Words are only ever added as text, never as markup.
 function told(photo) {
   const words = make('div', {className: 'rhyme'});

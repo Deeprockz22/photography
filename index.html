@@ -102,10 +102,12 @@ time{color:var(--soft)}
 .roll button::before,.roll button::after{content:"";height:7px;margin:4px 0 1px;background:repeating-linear-gradient(90deg,transparent 0 4px,#4a4a4a 4px 10px,transparent 10px 14px) center}
 .roll button::after{margin:1px 0 4px}
 .roll img{width:100%;aspect-ratio:1;object-fit:contain;background:#000}
+.roll .sung span::after{content:"  ♪";white-space:pre;content:"  ♪" / ", with a song"}
 .roll button:hover img{opacity:.8}
 /* A photo's song, as a Spotify Code. It is left off the small frames; the large view shows it. */
 .code{display:block;width:min(220px,100%);margin:16px auto 0;line-height:0}
 .rhyme .code{margin-inline:0}
+.code.plain{width:max-content;color:inherit;font:400 15px/44px var(--sans)}
 .code img,.viewer figure .code img{width:100%;height:auto;aspect-ratio:4;padding:0;background:none}
 .viewer.dark .code img,#after-dark .code img,.night .code img{filter:invert(1)}
 .gallery .frame:not(.pair) .code{display:none}
@@ -136,6 +138,8 @@ html:not(.js) .series .more{display:none}
 .frame figcaption{font:400 16px/1.5 var(--text);margin-top:18px;text-wrap:balance}
 figcaption small{display:block;font:400 14px/1.5 var(--sans);margin-top:4px}
 .frame figcaption::before{content:"No. " attr(data-no);display:block;font:400 14px/1.5 var(--sans);color:var(--gold);margin-bottom:3px}
+/* A note beside the number says the photo has a song: open it for the code. The second line reads it out properly where the browser can. */
+.frame figcaption:has(.code)::before{content:"No. " attr(data-no) "  ♪";white-space:pre;content:"No. " attr(data-no) "  ♪" / "No. " attr(data-no) ", with a song"}
 
 /* Dark sign-off in the open sky; narrow screens crop to the hut and flagpole.
    The photo rises out of the white page and deepens to near black at the bottom. */
@@ -536,7 +540,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     if (!still.matches) photo.animate([{opacity: 0, translate: `${step * 32}px`}, {opacity: 1, translate: '0px'}], {duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)'});
   }
 
-  // Slideshow. Each photo stays a while once it has arrived, longer if there is a poem to read.
+  // Slideshow. Each photo stays a while once it has arrived, longer if there is a poem to read or a song code to scan.
   const play = viewer.querySelector('.play');
   let playing = false, timer, awake;
   const wait = () => {
@@ -544,7 +548,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
     if (playing && !document.hidden) timer = setTimeout(() => {
       show(position + 1);
       if (!still.matches) photo.animate([{opacity: 0}, {opacity: 1}], {duration: 900, easing: 'ease'});
-    }, viewer.classList.contains('has-rhyme') ? 12000 : 5000);
+    }, viewer.classList.contains('has-rhyme') || viewer.querySelector('.code') ? 12000 : 5000);
   };
   // Keeps a phone's screen on while it plays, where the browser allows that.
   const stayAwake = () => navigator.wakeLock?.request('screen').then((lock) => { if (playing) awake = lock; else lock.release(); }, () => {});
@@ -778,7 +782,7 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 })();
 </script>
 <!-- A new v makes browsers fetch these files again instead of using saved copies. Change it whenever latest.js, studio.js or studio.css changes. -->
-<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=6f74b9cd","./studio.js":"./studio.js?v=6f74b9cd"}}</script>
+<script type="importmap">{"imports":{"./latest.js":"./latest.js?v=0e546431","./studio.js":"./studio.js?v=0e546431"}}</script>
 <script type="module">import './latest.js';</script>
 <script data-goatcounter="https://manideepjakka.goatcounter.com/count" async src="count.js"></script><script>
 // The gallery wall. Each run of small photos between the full-width ones is cut into rows of nearly equal height.
@@ -889,6 +893,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       const img = link.querySelector('img');
       const small = img.getAttribute('srcset')?.split(',')[0].trim().split(' ')[0] || img.getAttribute('src');
       const frame = make('button', {type: 'button'}, make('img', {src: small, alt: img.alt, loading: 'lazy', decoding: 'async'}), make('span', {textContent: number(link)}));
+      frame.classList.toggle('sung', Boolean(link.closest('figure').querySelector('figcaption .code')));
       frame.addEventListener('click', () => link.click());
       return frame;
     }));
