@@ -89,6 +89,9 @@ time{color:var(--soft)}
 .gallery>.frame:not(.pair)>figcaption{grid-area:2/1/3/-1;margin-top:4px}
 .gallery>.frame:not(.pair)>figcaption::before{height:44px;line-height:44px;margin:0}
 .gallery>.frame:not(.pair)>.like{grid-area:2/2;align-self:start;margin:4px -11px 0 0}
+/* Darkroom: a photo waits in black and white and develops into colour once it is well on screen. */
+.darkroom :is(.latest,#gallery) :is(.photo,.cover) img{transition:filter 1.8s ease .15s,opacity .25s}
+.darkroom :is(.latest,#gallery) :is(.photo,.cover) img:not(.developed){filter:grayscale(1)}
 /* Each series opens with one photo, edge to edge, that melts into the page where its title sits. */
 .series.covered{margin-top:clamp(24px,4vw,64px);padding-top:0}
 .cover{height:clamp(340px,70svh,660px);margin-inline:calc(50% - 50vw);-webkit-mask:var(--melt);mask:var(--melt);--melt:linear-gradient(transparent,#000 16%,#000 46%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.12) 83%,transparent 94%)}
@@ -790,6 +793,19 @@ for (const wall of document.querySelectorAll('.gallery')) {
   addEventListener('scroll', soon, {passive: true});
   addEventListener('resize', soon);
   mark();
+}
+</script>
+<script>
+// Develops each photo once it has come a quarter of the way up the screen. Skipped for those who prefer less motion.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const tray = new IntersectionObserver((seen) => {
+    for (const {isIntersecting, target} of seen) if (isIntersecting) { tray.unobserve(target); target.classList.add('developed'); }
+  }, {rootMargin: '0px 0px -25% 0px'});
+  const dip = () => { for (const img of document.querySelectorAll(':is(.latest, #gallery) :is(.photo, .cover) img:not(.developed)')) tray.observe(img); };
+  document.documentElement.classList.add('darkroom');
+  dip();
+  for (const place of document.querySelectorAll('.latest, #gallery')) new MutationObserver(dip).observe(place, {childList: true, subtree: true});
+  addEventListener('beforeprint', () => document.documentElement.classList.remove('darkroom'));
 }
 </script>
 </body></html>
