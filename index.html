@@ -77,6 +77,11 @@ time{color:var(--soft)}
 .series header p{margin-top:8px;color:var(--soft)}
 .gallery{--per:3;--gap:clamp(14px,3.4vw,56px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(40px,5.5vw,88px) var(--gap)}
 .js .series:not(.all) .rest{display:none}
+/* The wall: photos keep their own shape and sit in rows that fill the width. The script below sets each --w. */
+.gallery.wall{--gap:clamp(12px,1.8vw,28px);row-gap:clamp(36px,4vw,64px);align-items:flex-start}
+.wall>.frame:not(.wide,.pair){width:var(--w)}
+.wall>.frame:not(.wide,.pair) .photo{aspect-ratio:auto;grid-template-rows:auto}
+.wall>.frame:not(.wide,.pair) img{height:auto}
 html:not(.js) .series .more{display:none}
 .credit{padding:clamp(56px,7vw,110px) var(--gutter) clamp(40px,5vw,80px);text-align:center;text-wrap:balance}
 .frame{width:calc((100% - var(--gap)*(var(--per) - 1))/var(--per) - .1px);text-align:center}
@@ -176,6 +181,8 @@ footer p{text-wrap:balance}
 .pair>.like{grid-area:3/2;justify-self:center}
 .flip .photo{grid-area:2/2}
 .flip figcaption{grid-area:1/1/-1/2}
+.note:not(:first-child,:nth-child(2):last-child)>.like{margin-left:-12px}
+@media(max-width:760px){.note>.like{margin-left:-12px}}
 @media(min-width:761px){
 .note:first-child:not(.broad),.note:nth-child(2):last-child:not(.broad){grid-template-rows:1fr auto auto 1fr;row-gap:0}
 .note:first-child:not(.broad) .photo{grid-area:1/1/-1/2}
@@ -685,4 +692,53 @@ html{--pad:clamp(72px,16svh,180px);scroll-padding-top:var(--pad)}
 <!-- A new v makes browsers fetch these files again instead of using saved copies. Change it whenever latest.js, studio.js or studio.css changes. -->
 <script type="importmap">{"imports":{"./latest.js":"./latest.js?v=59df57a5","./studio.js":"./studio.js?v=59df57a5"}}</script>
 <script type="module">import './latest.js';</script>
-<script data-goatcounter="https://manideepjakka.goatcounter.com/count" async src="count.js"></script></body></html>
+<script data-goatcounter="https://manideepjakka.goatcounter.com/count" async src="count.js"></script><script>
+// The gallery wall. Each run of small photos between the full-width ones is cut into rows of nearly equal height.
+for (const wall of document.querySelectorAll('.gallery')) {
+  const shape = (frame) => {
+    const img = frame.querySelector('img');
+    return img.getAttribute('width') / img.getAttribute('height') || 0.75;
+  };
+  const rows = (run, width, gap) => {
+    const aim = width < 700 ? 230 : Math.min(420, Math.max(300, width * 0.3));
+    const best = [{cost: 0}]; // best[n]: the best way to lay out the first n photos
+    for (let end = 1; end <= run.length; end++) {
+      for (let start = end - 1, sum = 0, slim = Infinity; start >= 0 && end - start <= 8; start--) {
+        const ratio = shape(run[start]);
+        sum += ratio;
+        slim = Math.min(slim, ratio);
+        const fit = (width - gap * (end - start - 1) - 1) / sum;
+        const height = Math.min(fit, aim * 1.3); // a short row stays centred rather than blown up
+        let cost = best[start].cost + (height - aim) ** 2 + (fit > height ? (aim * (1 - height / fit)) ** 2 : 0);
+        if (end - start > 1 && slim * height < 105) cost += 1e6; // too narrow to carry its words
+        if (!best[end] || cost < best[end].cost) best[end] = {cost, start, height};
+      }
+    }
+    for (let end = run.length; end > 0; end = best[end].start) {
+      for (const frame of run.slice(best[end].start, end)) {
+        const wide = Math.floor(shape(frame) * best[end].height * 100) / 100;
+        frame.style.setProperty('--w', `${wide}px`);
+        frame.querySelector('img').sizes = `${Math.ceil(wide)}px`;
+      }
+    }
+  };
+  const lay = () => {
+    const width = wall.getBoundingClientRect().width;
+    if (!width) return;
+    const gap = parseFloat(getComputedStyle(wall).columnGap) || 0;
+    let run = [];
+    for (const frame of [...wall.children, null]) {
+      if (frame && !frame.offsetParent) continue; // still behind "Show all"
+      if (frame && !frame.matches('.wide, .pair')) { run.push(frame); continue; }
+      if (run.length) rows(run, width, gap);
+      run = [];
+    }
+  };
+  wall.classList.add('wall');
+  lay();
+  let last = wall.clientWidth;
+  new ResizeObserver(() => { if (wall.clientWidth !== last) { last = wall.clientWidth; lay(); } }).observe(wall);
+  new MutationObserver(lay).observe(wall.closest('.series'), {childList: true, subtree: true, attributeFilter: ['class']});
+}
+</script>
+</body></html>
